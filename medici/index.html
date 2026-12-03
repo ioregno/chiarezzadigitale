@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="it">
+<head>
+<!--
+  DOTTOR CUT · v9 (3 dic): foto Per chi sistemata, video veri nella sezione 02, prezzi in colonna da telefono, numero WhatsApp.
+  v8 · scelte di giulio del 25 nov:
+  Apertura B · Problema E · Differenza B (video migliorato) · (Chi sono tolta il 25 nov)
+  Per chi A · Come E · Studio A (3D precaricato) · Prezzi B · Domande A (piu' domande) · Chiusura E
+  Colori: notte #14173D, crema #F3EFE6, azzurro #8DB8FF (parola colorata), ambra #F5C451 (solo pulsanti WhatsApp).
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dottor Cut</title>
+<meta name="theme-color" content="#14173D">
+<meta name="description" content="Video per medici con l'anatomia animata di quello che spieghi. Niente balletti, niente trend.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="foto/problema-2a.webp">
+<style>
+:root{
+  --notte:#14173D; --buio:#0C0E28; --crema:#F3EFE6; --velo:rgba(243,239,230,.68); --ambra:#F5C451; --azzurro:#8DB8FF; --linea:rgba(243,239,230,.15);
+  --serif:"Instrument Serif","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:"Hanken Grotesk","Helvetica Neue","Segoe UI",sans-serif;
+  --gl:max(20px, env(safe-area-inset-left,0px)); --gr:max(20px, env(safe-area-inset-right,0px));
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--notte);overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--notte);color:var(--crema);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,canvas{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ambra);outline-offset:3px;border-radius:6px}
+.wai{width:1.15em;height:1.15em;flex:none}
+.az{color:var(--azzurro);font-style:italic}
+.grana{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.1;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* base */
+.sez{position:relative;padding:clamp(110px, 15vw, 200px) var(--gr) clamp(110px, 15vw, 200px) var(--gl)}
+.sez.buia{background:var(--buio)}
+.dentro{max-width:1160px;margin:0 auto}
+h1,h2,.h{margin:0;font-family:var(--serif);font-weight:400;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(40px, 10vw, 76px);line-height:1}
+.occ{display:flex;align-items:center;gap:16px;font-size:clamp(16px, 4.4vw, 21px);font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--azzurro);margin:0 0 34px;counter-increment:sez}
+.occ::before{content:counter(sez, decimal-leading-zero);font-family:var(--serif);font-weight:400;letter-spacing:0;font-size:clamp(44px, 12vw, 72px);line-height:1;color:var(--crema)}
+.occ::after{content:"";flex:1;height:1px;background:var(--linea);min-width:24px}
+body{counter-reset:sez}
+.t{font-size:clamp(17.5px, 1.6vw, 20px);line-height:1.65;color:rgba(243,239,230,.84);max-width:32em;margin:36px 0 0;text-wrap:pretty}
+.forte{font-family:var(--serif);font-size:clamp(30px, 7.6vw, 48px);line-height:1.1;margin:64px 0 0;text-wrap:balance;max-width:20em}
+.foto{position:relative;margin:0;border-radius:20px;overflow:hidden;background:#1d2150}
+.foto img{width:100%;height:100%;object-fit:cover}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:999px;background:var(--ambra);color:#14173D;
+  font-weight:600;font-size:17px;text-decoration:none;text-align:center;box-shadow:0 10px 40px rgba(245,196,81,.25);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.btn:hover{transform:translateY(-2px)}
+.chiama{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:48px}
+.nota{margin:0;font-size:13.5px;color:var(--velo)}
+@media (prefers-reduced-motion:no-preference){
+  .js .entra{opacity:0;transform:translateY(22px);filter:blur(8px);transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1), filter .9s}
+  .js .entra.visto{opacity:1;transform:none;filter:none}
+  .js .sale{opacity:0;transform:translateY(18px);filter:blur(10px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1), transform 1.1s cubic-bezier(.2,.7,.2,1), filter 1.1s;transition-delay:calc(var(--d,0)*1ms)}
+  .js.via .sale{opacity:1;transform:none;filter:none}
+}
+
+/* 1 · apertura B */
+.eroe{position:relative;height:100svh;min-height:640px;overflow:hidden;isolation:isolate;background:var(--notte)}
+.eroe>img{position:absolute;left:0;right:0;bottom:0;top:14%;width:100%;height:86%;object-fit:cover;object-position:50% 40%;filter:grayscale(.4) brightness(.82) contrast(1.05)}
+.eroe::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom, var(--notte) 0, var(--notte) 14%, rgba(20,23,61,.6) 24%, rgba(20,23,61,.5) 34%, rgba(20,23,61,.05) 48%, rgba(20,23,61,.1) 62%, rgba(20,23,61,.85) 80%, var(--notte) 100%)}
+.su{position:absolute;z-index:5;right:var(--gr);top:max(14px, env(safe-area-inset-top,0px));display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 15px;
+  border:1px solid rgba(243,239,230,.4);border-radius:999px;font-size:13.5px;font-weight:500;text-decoration:none;background:rgba(12,14,40,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.logo{position:absolute;z-index:5;left:var(--gl);top:max(14px, env(safe-area-inset-top,0px));margin:0;min-height:42px;display:flex;align-items:center;font-family:var(--sans);font-weight:800;font-size:clamp(20px, 5.6vw, 26px);letter-spacing:.06em;line-height:1;color:var(--crema);text-shadow:0 0 18px rgba(245,196,81,.55), 0 0 2px rgba(245,196,81,.6)}
+.eroe .sopra{position:absolute;z-index:3;left:var(--gl);right:var(--gr);top:calc(max(14px, env(safe-area-inset-top,0px)) + 74px)}
+.barrato{display:inline-block;margin-bottom:18px;font-size:clamp(17px, 4.8vw, 22px);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--crema);text-decoration:line-through;text-decoration-color:var(--ambra);text-decoration-thickness:3px}
+h1{font-size:clamp(46px, 12.6vw, 104px);line-height:.96;text-shadow:0 2px 30px rgba(8,9,30,.55)}
+.eroe .giu{position:absolute;z-index:3;left:var(--gl);right:var(--gr);bottom:max(34px, env(safe-area-inset-bottom,0px) + 18px)}
+.eroe .giu p.riga{margin:0;font-size:17px;line-height:1.5;max-width:28em;text-wrap:pretty}
+.eroe .chiama{margin-top:26px;gap:10px}
+
+/* 2 · problema E */
+.croci{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:20px}
+.croci li{display:grid;grid-template-columns:30px 1fr;gap:14px;font-size:18px;line-height:1.5;color:rgba(243,239,230,.92)}
+.croci li::before{content:"";width:30px;height:30px;border-radius:50%;border:1px solid rgba(245,196,81,.6);background:linear-gradient(45deg, transparent 46%, var(--ambra) 46%, var(--ambra) 54%, transparent 54%),linear-gradient(-45deg, transparent 46%, var(--ambra) 46%, var(--ambra) 54%, transparent 54%);background-size:14px 14px;background-position:center;background-repeat:no-repeat}
+.problema .grande{aspect-ratio:4/5;margin:56px calc(var(--gr)*-1) 0 calc(var(--gl)*-1);border-radius:0}
+
+/* 3 · differenza B: il video che si alterna */
+.diff .t + .t{margin-top:22px}
+.video{margin:56px auto 0;width:min(78vw, 360px)}
+.tel{position:relative;aspect-ratio:9/16;border-radius:34px;border:7px solid #07081c;overflow:hidden;background:#000;
+  box-shadow:0 0 0 1px rgba(243,239,230,.18), 0 40px 90px rgba(0,0,0,.6), 0 0 140px rgba(141,184,255,.22)}
+.tel video,.tel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tel img{transition:opacity .4s}
+.tel.gira img{opacity:0}
+.schede{display:flex;gap:6px;margin-top:16px;padding:4px;border-radius:999px;background:rgba(243,239,230,.08)}
+.schede button{flex:1;min-height:40px;padding:0 8px;border:0;border-radius:999px;background:none;color:var(--velo);font:600 14px/1 var(--sans);cursor:pointer;transition:background .25s, color .25s}
+.schede button[aria-selected="true"]{background:var(--crema);color:var(--notte)}
+.didascalia{margin:14px 0 0;font-size:13px;color:var(--velo);text-align:center;text-wrap:balance}
+
+/* 4 · chi sono B, con la maschera */
+.chi .ritratto{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;max-width:460px}
+.chi .vero{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:14px;color:var(--velo);border:1px dashed rgba(243,239,230,.45);border-radius:22px;background:rgba(243,239,230,.04)}
+.chi .maschera{position:absolute;inset:0;z-index:2;transform-origin:50% 0;
+  transform:translateY(calc(var(--m,0) * -112%)) rotate(calc(var(--m,0) * -7deg));opacity:calc(1 - var(--m,0) * .25);will-change:transform}
+.chi .maschera img{width:100%;height:100%;object-fit:cover;border-radius:22px}
+.chi .nome{position:absolute;z-index:3;left:18px;bottom:16px;font-family:var(--serif);font-size:46px;line-height:1;text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.chi .nome span{transition:opacity .4s}
+.chi .nome .n2{position:absolute;left:0;top:0;opacity:0}
+.chi.tolta .nome .n1{opacity:0}.chi.tolta .nome .n2{opacity:1}
+.chi h2{margin-top:44px;font-size:clamp(38px, 9.4vw, 64px)}
+
+/* 5 · per chi A */
+.carte{display:grid;gap:30px;margin-top:56px}
+.carta{margin:0;border:1px solid var(--linea);border-radius:22px;overflow:hidden;background:linear-gradient(160deg, rgba(243,239,230,.05), rgba(243,239,230,0) 60%)}
+.carta .foto{border-radius:0;aspect-ratio:5/4}
+.carta .foto img{object-position:50% 30%}
+.carta>div:last-child{padding:24px 22px 30px}
+.carta h3{margin:0 0 10px;font-family:var(--serif);font-weight:400;font-size:clamp(30px, 7.6vw, 40px);line-height:1}
+.carta p{margin:0;color:rgba(243,239,230,.82)}
+.zone{list-style:none;margin:6px 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.zone li{font-size:14px;font-weight:600;padding:7px 12px;border-radius:999px;background:rgba(141,184,255,.14);color:var(--azzurro)}
+.altra{margin:28px 0 0;font-size:16px;color:var(--velo);max-width:30em}
+
+/* 6 · come E */
+.lista{list-style:none;margin:48px 0 0;padding:0;display:grid;gap:28px;counter-reset:n}
+.lista li{counter-increment:n;display:grid;grid-template-columns:44px 1fr;gap:18px;font-size:clamp(20px, 5.4vw, 24px);line-height:1.45;align-items:start}
+.lista li::before{content:counter(n);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(141,184,255,.18);color:var(--azzurro);font-weight:600;font-size:18px}
+.lista small{display:block;color:var(--velo);font-size:16.5px;margin-top:4px}
+.enorme{margin:72px 0 0;font-family:var(--serif);font-size:clamp(50px, 13vw, 100px);line-height:.95}
+.enorme span{display:block;font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--velo);margin-bottom:16px}
+.come .grande{aspect-ratio:4/5;margin:56px calc(var(--gr)*-1) 0 calc(var(--gl)*-1);border-radius:0}
+
+/* 7 · studio A */
+.prezzo{margin:26px 0 0;font-family:var(--serif);font-size:28px;line-height:1.15}
+.dcs{margin:48px 0 0}
+.dcs-quadro{position:relative;aspect-ratio:4/5;overflow:hidden;background:#cfcac4;border-radius:22px}
+.dcs-quadro>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dcs-tocca{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:end center;font:inherit;color:inherit}
+.dcs-tocca span{margin-bottom:20px;padding:15px 24px;border-radius:999px;background:var(--crema);color:var(--notte);font-weight:600;font-size:16px;line-height:1;box-shadow:0 10px 40px rgba(8,9,30,.45)}
+.dcs.carica .dcs-tocca{cursor:progress}
+.dcs.vivo .dcs-tocca,.dcs.fermo .dcs-tocca{display:none}
+.dcs.vivo .dcs-quadro>img{visibility:hidden}
+.dcs figcaption{margin-top:12px;font-size:13px;color:var(--velo)}
+
+/* 8 · prezzi B */
+.giro{display:grid;gap:12px;margin:48px 0 0}
+.pc{border-radius:24px;border:1px solid var(--linea);padding:26px 22px 28px;display:flex;flex-direction:column;background:linear-gradient(160deg, #20286a, #151946)}
+.pc.si{background:var(--crema);color:var(--notte);border-color:var(--crema)}
+.pc h3{margin:0;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
+.pc b{display:block;margin:14px 0 0;font-family:var(--serif);font-weight:400;font-size:64px;line-height:.9}
+.pc b small{font-size:.32em;font-family:var(--sans);font-weight:500}
+.pc p{margin:auto 0 0;padding-top:18px;font-size:16px;line-height:1.5;opacity:.86}
+.aiuto{margin:14px 0 0;font-size:13px;color:var(--velo)}
+
+/* 9 · domande A */
+.fis{margin-top:48px;border-bottom:1px solid var(--linea)}
+.fis details{border-top:1px solid var(--linea)}
+.fis summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:24px 0;font-family:var(--serif);font-size:clamp(24px, 6.4vw, 31px);line-height:1.12;text-wrap:balance}
+.fis summary::-webkit-details-marker{display:none}
+.fis summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(var(--crema),var(--crema)) 50% 50%/100% 1px no-repeat, linear-gradient(var(--crema),var(--crema)) 50% 50%/1px 100% no-repeat;transition:transform .35s ease}
+.fis details[open] summary::after{transform:rotate(45deg)}
+.fis p{margin:0 0 26px;padding-right:30px;color:rgba(243,239,230,.84);max-width:38em;text-wrap:pretty}
+
+/* 10 · chiusura E */
+.grosso{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(48px, 13vw, 110px);line-height:.95;letter-spacing:-.015em;text-wrap:balance}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:48px;max-width:640px}
+.due figure{margin:0;position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden}
+.due img{width:100%;height:100%;object-fit:cover}
+.due figcaption{position:absolute;left:10px;bottom:10px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(12,14,40,.78)}
+.due .no img{filter:grayscale(1) brightness(.5)}
+.due .no figcaption{text-decoration:line-through;text-decoration-color:var(--ambra);text-decoration-thickness:2px}
+.due .si{outline:2px solid var(--ambra);outline-offset:-2px}
+
+.piede{display:grid;gap:8px;background:var(--buio);padding:26px var(--gr) calc(max(26px, env(safe-area-inset-bottom,0px)) + 60px) var(--gl);font-size:12.5px;color:rgba(243,239,230,.5);border-top:1px solid rgba(243,239,230,.1)}
+.piede p{margin:0}
+.wa-fisso{position:fixed;z-index:40;left:0;right:0;bottom:0;display:flex;justify-content:flex-end;text-decoration:none;padding:9px var(--gr) max(9px, env(safe-area-inset-bottom,0px)) var(--gl);
+  background:#0C0E28;border-top:1px solid rgba(243,239,230,.12);visibility:hidden;transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1), visibility .35s}
+.wa-fisso span{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;background:var(--ambra);color:#14173D;font-weight:600;font-size:14.5px}
+.wa-fisso.si{visibility:visible;transform:none}
+
+@media (min-width:900px){
+  :root{--gl:max(56px, env(safe-area-inset-left,0px)); --gr:max(56px, env(safe-area-inset-right,0px))}
+  .eroe .sopra{top:120px;right:auto;max-width:900px}
+  .eroe .giu{right:auto;max-width:620px;bottom:70px}
+  .eroe>img{top:0;height:100%;object-position:50% 30%}
+  .eroe::after{background:linear-gradient(to right, rgba(12,14,40,.88) 0, rgba(12,14,40,.6) 38%, rgba(12,14,40,.08) 62%, rgba(12,14,40,0) 100%), linear-gradient(to bottom, rgba(12,14,40,0) 70%, var(--notte) 100%)}
+  .due-col{display:grid;grid-template-columns:1fr 1fr;gap:clamp(50px, 7vw, 110px);align-items:center}
+  .problema .grande,.come .grande{margin:0;border-radius:22px}
+  .video{margin:0 auto;width:min(26vw, 380px)}
+  .chi .dentro{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:80px;align-items:center}
+  .chi h2{margin-top:0}
+  .carte{grid-template-columns:repeat(3, 1fr);gap:22px}
+  .carta .foto{aspect-ratio:4/5}
+  .dcs{margin:0}.dcs-quadro{aspect-ratio:3/2}
+  .giro{grid-template-columns:repeat(3, minmax(0,1fr));gap:18px;margin:56px 0 0}
+  .pc{min-height:250px;padding:30px 28px}
+  .wa-fisso{display:none}
+  .piede{padding-bottom:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  .chi .maschera{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></symbol></svg>
+<div class="grana" aria-hidden="true"></div>
+
+<!-- 1 · APERTURA (B) -->
+<header class="eroe" id="eroe">
+  <img src="foto/problema-2a.webp" width="860" height="1068" alt="Un medico in camice fa un balletto in sala d'attesa mentre una ragazza lo riprende" fetchpriority="high">
+  <p class="logo sale" style="--d:100" aria-label="Dottor Cut">DOTTOR CUT</p>
+  <a class="wa su sale" style="--d:150" href="https://wa.me/" target="_blank" rel="noopener"><svg class="wai"><use href="#wa"/></svg>Scrivimi</a>
+  <div class="sopra">
+    <span class="barrato sale" style="--d:250">Balletti · Trend · Scenette</span>
+    <h1 class="sale" style="--d:400">Basta video che ti mettono in <em class="az">imbarazzo.</em></h1>
+  </div>
+  <div class="giu">
+    <p class="riga sale" style="--d:650">Niente balletti, niente trend: tu che fai il medico, e l'anatomia animata che mostra quello che spieghi.</p>
+    <div class="chiama sale" style="--d:800">
+      <a class="wa btn" href="https://wa.me/" target="_blank" rel="noopener"><svg class="wai"><use href="#wa"/></svg>Scrivimi su WhatsApp</a>
+      <p class="nota">Ti risponde Giulio, di persona.</p>
+    </div>
+  </div>
+</header>
+
+<!-- 2 · PROBLEMA (E) -->
+<section class="sez problema">
+  <div class="dentro due-col">
+    <div>
+      <span class="occ entra">Il problema</span>
+      <h2 class="entra">I video li fai già. Ma&nbsp;spesso:</h2>
+      <ul class="croci entra">
+        <li>Ti chiedono di fare il trend del momento, e ti senti fuori posto.</li>
+        <li>Guardi i video dei colleghi e sono tutti uguali.</li>
+        <li>Vorresti pubblicare, ma le idee finiscono e il tempo non c'è.</li>
+      </ul>
+      <p class="forte entra">Il problema non sei tu: sono i video che ti hanno <em class="az">proposto.</em></p>
+    </div>
+    <div class="foto grande entra"><img src="foto/problema-2c.webp" width="860" height="1068" loading="lazy" decoding="async" alt="Un medico la sera sul divano guarda il telefono, stanco"></div>
+  </div>
+</section>
+
+<!-- 3 · DIFFERENZA (B) -->
+<section class="sez buia diff">
+  <div class="dentro due-col">
+    <div>
+      <span class="occ entra">La differenza</span>
+      <h2 class="entra">Tu resti al centro. L'anatomia arriva quando <em class="az">serve.</em></h2>
+      <p class="t entra">Tu ci sei ancora, con la tua faccia e la tua voce. Nei punti giusti compare l'anatomia animata di quello che stai dicendo: il ginocchio, il dente, il muscolo. Poi si torna su di te.</p>
+      <p class="t entra">Il paziente non sa dov'è il menisco. Glielo puoi spiegare a parole, ma con l'anatomia animata lo vede. E quello che vede se lo ricorda.</p>
+    </div>
+    <div class="video entra">
+      <div class="tel" id="tel">
+        <img src="video/sciatica.webp" width="540" height="960" alt="" loading="lazy" decoding="async">
+        <video id="vid" muted playsinline loop preload="none" width="540" height="960" aria-label="Esempio di video: il fisioterapista parla, poi si vede il nervo sciatico animato"></video>
+      </div>
+      <div class="schede" role="tablist" aria-label="Scegli un esempio">
+        <button type="button" role="tab" aria-selected="true" data-v="sciatica" data-a="Esempio di video: il fisioterapista parla, poi si vede il nervo sciatico animato" data-d="Fisioterapista: parla lui, poi si vede il nervo.">Sciatica</button>
+        <button type="button" role="tab" aria-selected="false" data-v="impianto" data-a="Animazione di un impianto dentale, passo per passo" data-d="Dentista: l'impianto, passo per passo.">Impianto</button>
+        <button type="button" role="tab" aria-selected="false" data-v="naso" data-a="Animazione di una rinoplastica" data-d="Chirurgo: la rinoplastica, senza foto che spaventano.">Naso</button>
+      </div>
+      <p class="didascalia" id="did">Fisioterapista: parla lui, poi si vede il nervo.</p>
+    </div>
+  </div>
+  <div class="dentro"><p class="forte entra">Se il paziente capisce, si fida. E torna da te, non da un collega.</p></div>
+</section>
+
+<!-- 4 · CHI SONO: tolta il 25 nov, si rimette dopo (copia in index-prima-25nov.html) -->
+
+<!-- 5 · PER CHI (A) -->
+<section class="sez buia" id="perchi">
+  <div class="dentro">
+    <span class="occ entra">Per chi è</span>
+    <h2 class="entra">Se quello che spieghi si capisce meglio vedendolo, fa per&nbsp;te.</h2>
+    <div class="carte">
+      <figure class="carta entra"><div class="foto"><img src="foto/perchi-5a.webp" width="860" height="1068" loading="lazy" decoding="async" alt="Un fisioterapista segue un paziente che fa uno squat verso la sedia"></div><div><h3>Fisioterapista / Osteopata</h3><ul class="zone"><li>Muscoli</li><li>Legamenti</li><li>Tendini</li><li>Articolazioni</li><li>Colonna</li><li>Postura</li></ul><p>L'esercizio, e quello che succede dentro mentre il paziente lo fa.</p></div></figure>
+      <figure class="carta entra"><div class="foto"><img src="foto/perchi-5b.webp" width="860" height="1068" loading="lazy" decoding="async" alt="Un dentista mostra a una paziente il modello di un dente"></div><div><h3>Dentista / Chirurgo&nbsp;orale</h3><ul class="zone"><li>Denti</li><li>Gengive</li><li>Radici</li><li>Mascella</li><li>Mandibola</li><li>Impianti</li></ul><p>Estrazioni, impianti e interventi, animati invece che con foto che spaventano.</p></div></figure>
+      <figure class="carta entra"><div class="foto"><img src="foto/apertura-1b.webp" width="1100" height="1365" loading="lazy" decoding="async" alt="Una dottoressa spiega davanti al telefono"></div><div><h3>Altri studi medici</h3><ul class="zone"><li>Ossa</li><li>Pelle</li><li>Organi</li><li>Piede</li></ul><p>Ortopedici, dermatologi, nutrizionisti, podologi. Dimmi la zona che spieghi e ti dico se l'anatomia c'è.</p></div></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · COME LAVORO (E) -->
+<section class="sez come">
+  <div class="dentro due-col" style="align-items:start">
+    <div>
+      <span class="occ entra">Il metodo</span>
+      <h2 class="entra">Come lavoro, in 5&nbsp;passi.</h2>
+      <ol class="lista entra">
+        <li><div>Scegliamo insieme l'argomento.<small>Niente più "oggi cosa pubblico?".</small></div></li>
+        <li><div>Mi dici cosa vuoi far vedere al paziente.</div></li>
+        <li><div>Scrivo lo script, tu lo approvi.</div></li>
+        <li><div>Riprendi col telefono leggendo il testo.<small>Il gobbo te lo do io: un'app che lo fa scorrere sullo schermo. Oppure vengo io in studio (Umbria, Roma, Milano, da 100&nbsp;€ a giornata).</small></div></li>
+        <li><div>Monto, aggiungo l'anatomia animata e ti consegno il video.<small>Modifiche illimitate al montaggio, finché il video è come lo vuoi.</small></div></li>
+      </ol>
+      <p class="enorme entra"><span>Quanto ti costa in tempo</span>Il tempo di <em class="az">girare.</em></p>
+      <p class="t entra">Tu giri, al resto penso io. Se non vuoi riprenderti da solo, vengo io in studio e giriamo i video del mese in una mattina.</p>
+    </div>
+    <div class="foto grande entra"><img src="foto/come-6b.webp" width="860" height="1068" loading="lazy" decoding="async" alt="Una postazione di montaggio: sul monitor il video del medico e il ginocchio animato"></div>
+  </div>
+</section>
+
+<!-- 7 · STUDIO 3D (A) -->
+<section class="sez buia" id="studio">
+  <div class="dentro due-col">
+    <div>
+      <span class="occ entra">Il tuo studio in 3D</span>
+      <h2 class="entra">Il paziente riconosce il posto prima ancora di <em class="az">entrarci.</em></h2>
+      <p class="t entra">Mi mandi almeno 7 foto dello studio, da angoli diversi, e un video di 15 secondi in cui giri la stanza col telefono. Lo ricostruisco in 3D e lo usiamo nei tuoi video.</p>
+      <p class="prezzo entra">249&nbsp;€, oppure incluso nel pack 3 mesi.</p>
+    </div>
+    <figure class="dcs entra" data-base="3d-studio/">
+      <div class="dcs-quadro">
+        <img src="3d-studio/studio-fermo.jpg" width="900" height="1125" loading="lazy" decoding="async" alt="Uno studio di fisioterapia rifatto in 3D: lettino, spalliera, specchio e zona esercizi">
+        <button type="button" class="dcs-tocca" aria-label="Tocca e gira lo studio in 3D"><span>Tocca e giralo</span></button>
+      </div>
+      <figcaption>Esempio: uno studio di fisioterapia rifatto in 3D</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 8 · PREZZI (B) -->
+<section class="sez" id="prezzi">
+  <div class="dentro">
+    <span class="occ entra">I prezzi</span>
+    <h2 class="entra">Prezzi di lancio.</h2>
+    <div class="giro entra">
+      <div class="pc"><h3>1 video</h3><b>45 €</b><p>Per provare senza impegno.</p></div>
+      <div class="pc"><h3>Pack mensile</h3><b>149 €</b><p>4 video con l'anatomia animata.</p></div>
+      <div class="pc si"><h3>Pack 3 mesi · quello che consiglio</h3><b>449 €</b><p>12 video + 3 in regalo, con l'anatomia animata, e il tuo studio ricostruito in 3D (da solo costa 249&nbsp;€).</p></div>
+      <div class="pc"><h3>Studio 3D da solo</h3><b>249 €</b><p>Il tuo studio ricostruito da 7 foto e un video di 15 secondi.</p></div>
+      <div class="pc"><h3>Gestione mensile</h3><b><small>da </small>549 €</b><p>Al mese. 3 contenuti a settimana.</p></div>
+    </div>
+    <div class="chiama entra"><a class="wa btn" href="https://wa.me/" target="_blank" rel="noopener"><svg class="wai"><use href="#wa"/></svg>Scrivimi su WhatsApp quale ti interessa</a></div>
+  </div>
+</section>
+
+<!-- 9 · DOMANDE (A, con piu' domande) -->
+<section class="sez buia" id="domande">
+  <div class="dentro" style="max-width:840px">
+    <span class="occ entra">Domande</span>
+    <h2 class="entra">Le cose che mi chiedono di più.</h2>
+    <div class="fis entra">
+      <details><summary>Ho già chi mi monta i video.</summary><p>Va bene. Di solito però nessuno ci mette l'anatomia animata di quello che spieghi. Prova con un video da 45&nbsp;€ e confronta.</p></details>
+      <details><summary>Quanto tempo mi prende?</summary><p>Il tempo di girare. L'argomento lo scegliamo insieme, lo script lo scrivo io.</p></details>
+      <details><summary>Mi serve un'attrezzatura?</summary><p>Basta il telefono: ti mando lo script, come inquadrarti e un'app gobbo che fa scorrere il testo sullo schermo mentre registri. Se non vuoi riprenderti da solo, vengo io in studio (Umbria, Roma, Milano, da 100&nbsp;€ a giornata).</p></details>
+      <details><summary>E se il video non mi piace?</summary><p>Modifiche illimitate al montaggio, finché è come lo vuoi. Un argomento nuovo, o una ripresa da rifare, è un video nuovo.</p></details>
+      <details><summary>L'anatomia è corretta?</summary><p>Parto da modelli di anatomia reale, e tu controlli ogni video prima che esca.</p></details>
+      <details><summary>È in regola con la pubblicità sanitaria?</summary><p>Scrivo i video per restare in regola: informano, non promettono risultati. L'ultima parola resta tua e del tuo Ordine.</p></details>
+      <details><summary>I video mi portano pazienti?</summary><p>Non posso prometterlo, e diffida di chi lo fa. Posso prometterti video che si capiscono e che ti somigliano. Chi ti vede spiegare bene arriva in studio sapendo già chi sei. Se vuoi un ritorno che si possa misurare, ai video vanno affiancate le ads, pensate per portarti nuovi potenziali pazienti.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · CHIUSURA (E) -->
+<section class="sez" id="fine">
+  <div class="dentro">
+    <p class="grosso entra">Il prossimo video lo facciamo <em class="az">insieme?</em></p>
+    <div class="due entra">
+      <figure class="no"><img src="foto/problema-2a.webp" width="860" height="1068" loading="lazy" decoding="async" alt="Il medico che fa il balletto"><figcaption>Il trend</figcaption></figure>
+      <figure class="si"><img src="foto/apertura-1a.webp" width="1100" height="1366" loading="lazy" decoding="async" alt="Il medico che spiega davanti al telefono" style="object-position:38% 20%"><figcaption>Tu che spieghi</figcaption></figure>
+    </div>
+    <p class="t entra">Scrivimi l'argomento che vorresti spiegare. Ti dico come lo farei.</p>
+    <div class="chiama entra"><a class="wa btn" href="https://wa.me/" target="_blank" rel="noopener"><svg class="wai"><use href="#wa"/></svg>Scrivimi su WhatsApp</a></div>
+    <!-- Solo quando la guida esiste:
+    <p class="nota">Non sei ancora pronto? Scarica la guida gratuita.</p> -->
+  </div>
+</section>
+
+<footer class="piede">
+  <p>Dottor Cut · Giulio Giovannotti<!-- · P. IVA [da aggiungere] --></p>
+  <p>Le persone nelle foto e nei video di esempio sono illustrazioni, non clienti reali.</p>
+  <p>Modelli 3D: Z-Anatomy (CC BY-SA 4.0), BodyParts3D © DBCLS.</p>
+</footer>
+
+<a class="wa wa-fisso" href="https://wa.me/" target="_blank" rel="noopener"><span><svg class="wai"><use href="#wa"/></svg>Scrivimi su WhatsApp</span></a>
+
+<script>
+(function(){
+  var NUMERO = "393501903874"; /* numero WhatsApp di Giulio, senza + e senza spazi */
+  var TESTO = "Ciao Giulio, vorrei sapere di più sui video con l'anatomia animata.";
+  var href = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(TESTO);
+  document.querySelectorAll("a.wa").forEach(function(a){ a.href = href; });
+
+  var H = document.documentElement, fermo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  H.classList.add("js");
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ H.classList.add("via"); }); });
+
+  /* comparsa morbida */
+  var el = document.querySelectorAll(".entra");
+  if ("IntersectionObserver" in window && !fermo) {
+    var oss = new IntersectionObserver(function(v){ v.forEach(function(x){ if (x.isIntersecting) { x.target.classList.add("visto"); oss.unobserve(x.target); } }); }, {rootMargin:"0px 0px -8% 0px"});
+    el.forEach(function(e){ oss.observe(e); });
+  } else el.forEach(function(e){ e.classList.add("visto"); });
+
+  /* 2 · video veri: parte quando lo vedi, si ferma quando esci */
+  var tel = document.getElementById("tel"), vid = document.getElementById("vid");
+  if (tel && vid) {
+    var poster = tel.querySelector("img"), did = document.getElementById("did"), tabs = [].slice.call(document.querySelectorAll(".schede button")), visto = false, caricato = "";
+    function carica(nome){
+      if (caricato === nome) return; caricato = nome;
+      tel.classList.remove("gira"); poster.src = "video/" + nome + ".webp";
+      vid.src = "video/" + nome + ".mp4"; vid.load();
+    }
+    function prova(){ if (!fermo && visto) { var p = vid.play(); if (p && p.catch) p.catch(function(){}); } }
+    vid.addEventListener("playing", function(){ tel.classList.add("gira"); });
+    tabs.forEach(function(t){ t.addEventListener("click", function(){
+      tabs.forEach(function(x){ x.setAttribute("aria-selected", x === t ? "true" : "false"); });
+      did.textContent = t.getAttribute("data-d"); vid.setAttribute("aria-label", t.getAttribute("data-a"));
+      carica(t.getAttribute("data-v")); if (fermo) vid.controls = true; else { visto = true; prova(); }
+    }); });
+    if (fermo) { vid.controls = true; carica("sciatica"); }
+    else if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function(v){ if (v[0].isIntersecting) carica(caricato || "sciatica"); }, {rootMargin:"100% 0px"}).observe(tel);
+      new IntersectionObserver(function(v){ visto = v[0].isIntersecting; if (visto) prova(); else vid.pause(); }, {threshold:.35}).observe(tel);
+    } else { carica("sciatica"); visto = true; prova(); }
+  }
+
+  /* pulsante fisso su telefono: mai sopra un altro pulsante WhatsApp */
+  var fisso = document.querySelector(".wa-fisso");
+  if (fisso && "IntersectionObserver" in window) {
+    var nascosti = new Set(), guardati = [].slice.call(document.querySelectorAll("a.btn"));
+    function aggiorna(){ fisso.classList.toggle("si", nascosti.size === 0 && scrollY > innerHeight * .6); }
+    var o2 = new IntersectionObserver(function(v){ v.forEach(function(x){ if (x.isIntersecting) nascosti.add(x.target); else nascosti.delete(x.target); }); aggiorna(); });
+    guardati.forEach(function(g){ o2.observe(g); });
+    addEventListener("scroll", aggiorna, {passive:true});
+  }
+
+  /* 7 · studio 3D: precaricato quando ti avvicini, parte al primo tocco */
+  var fig = document.querySelector(".dcs");
+  if (fig) {
+    var quadro = fig.querySelector(".dcs-quadro"), btn = fig.querySelector(".dcs-tocca"), scritta = btn.querySelector("span");
+    var base = new URL(fig.getAttribute("data-base") || "", location.href), modulo = null, partito = false;
+    function webgl(){ try{ var c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); }catch(e){ return false; } }
+    function resta(){ fig.classList.remove("carica"); fig.classList.add("fermo"); }
+    function precarica(){
+      if (modulo) return modulo;
+      ["tex/parquet.jpg", "tex/poster.jpg"].forEach(function(f){ var i = new Image(); i.src = new URL(f, base).href; });
+      modulo = import(new URL("studio.js", base).href);
+      modulo.catch(function(){ modulo = null; });
+      return modulo;
+    }
+    if (!webgl()) resta();
+    else {
+      if ("IntersectionObserver" in window) new IntersectionObserver(function(v, o){ if (v[0].isIntersecting) { precarica(); o.disconnect(); } }, {rootMargin:"150% 0px"}).observe(fig);
+      btn.addEventListener("pointerdown", precarica, {passive:true});
+      btn.addEventListener("click", function(){
+        if (partito) return; partito = true;
+        fig.classList.add("carica"); scritta.textContent = "Un attimo…";
+        precarica().then(function(m){ return m.avvia(quadro, {}); }).then(function(r){
+          if (r.stato === "lento") { resta(); return; }
+          fig.classList.remove("carica"); fig.classList.add("vivo");
+        }).catch(resta);
+      });
+    }
+  }
+})();
+</script>
+</body>
+</html>
