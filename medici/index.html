@@ -148,6 +148,15 @@ h1{font-size:clamp(46px, 12.6vw, 104px);line-height:.96;text-shadow:0 2px 30px r
 .pc b small{font-size:.32em;font-family:var(--sans);font-weight:500}
 .pc p{margin:auto 0 0;padding-top:18px;font-size:16px;line-height:1.5;opacity:.86}
 .aiuto{margin:14px 0 0;font-size:13px;color:var(--velo)}
+a.pc{text-decoration:none;color:inherit;transition:transform .3s cubic-bezier(.2,.8,.2,1), border-color .3s}
+a.pc:hover{transform:translateY(-3px);border-color:rgba(245,196,81,.6)}
+.pc .vai{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-weight:600;font-size:15px;color:var(--ambra)}
+.pc.si .vai{color:var(--notte)}
+.btn2{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid rgba(243,239,230,.4);color:var(--crema);text-decoration:none;font-weight:600;font-size:16px;transition:border-color .3s}
+.btn2:hover{border-color:var(--crema)}
+.va-prezzi{margin-top:36px}
+.nota a{color:var(--crema)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .garanzia{display:flex;align-items:center;gap:12px;margin:22px 0 0;font-size:17px;line-height:1.45;color:var(--crema)}
 .garanzia::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;background:rgba(141,184,255,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238DB8FF' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/15px no-repeat}
 
@@ -172,10 +181,14 @@ h1{font-size:clamp(46px, 12.6vw, 104px);line-height:.96;text-shadow:0 2px 30px r
 
 .piede{display:grid;gap:8px;background:var(--buio);padding:26px var(--gr) calc(max(26px, env(safe-area-inset-bottom,0px)) + 60px) var(--gl);font-size:12.5px;color:rgba(243,239,230,.5);border-top:1px solid rgba(243,239,230,.1)}
 .piede p{margin:0}
-.wa-fisso{position:fixed;z-index:40;left:0;right:0;bottom:0;display:flex;justify-content:flex-end;text-decoration:none;padding:9px var(--gr) max(9px, env(safe-area-inset-bottom,0px)) var(--gl);
-  background:#0C0E28;border-top:1px solid rgba(243,239,230,.12);visibility:hidden;transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1), visibility .35s}
-.wa-fisso span{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;background:var(--ambra);color:#14173D;font-weight:600;font-size:14.5px}
-.wa-fisso.si{visibility:visible;transform:none}
+.barra{position:fixed;z-index:40;left:0;right:0;bottom:0;display:flex;gap:8px;padding:9px var(--gr) max(9px, env(safe-area-inset-bottom,0px)) var(--gl);
+  background:#0C0E28;border-top:1px solid rgba(243,239,230,.12);visibility:hidden;opacity:0;pointer-events:none;transition:opacity .25s ease, visibility .25s}
+.barra.si{visibility:visible;opacity:1;pointer-events:auto}
+.barra a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;font-weight:600;font-size:14.5px;text-decoration:none}
+.barra .servizi{flex:none;border:1px solid rgba(243,239,230,.4);color:var(--crema)}
+.barra .wa{flex:1;background:var(--ambra);color:#14173D}
+/* telefono: niente grana in sovrimpressione (su iPhone fa saltare la barra fissa) */
+@media (hover:none){.grana{display:none}}
 
 @media (min-width:900px){
   :root{--gl:max(56px, env(safe-area-inset-left,0px)); --gr:max(56px, env(safe-area-inset-right,0px))}
@@ -193,7 +206,7 @@ h1{font-size:clamp(46px, 12.6vw, 104px);line-height:.96;text-shadow:0 2px 30px r
   .dcs{margin:0}.dcs-quadro{aspect-ratio:3/2}
   .giro{grid-template-columns:repeat(3, minmax(0,1fr));gap:18px;margin:56px 0 0}
   .pc{min-height:250px;padding:30px 28px}
-  .wa-fisso{display:none}
+  .barra{display:none}
   .piede{padding-bottom:26px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -219,7 +232,7 @@ h1{font-size:clamp(46px, 12.6vw, 104px);line-height:.96;text-shadow:0 2px 30px r
     <p class="riga sale" style="--d:650">Niente balletti, niente trend: tu che fai il medico, e l'anatomia animata che mostra quello che spieghi.</p>
     <div class="chiama sale" style="--d:800">
       <a class="wa btn" href="https://wa.me/" target="_blank" rel="noopener"><svg class="wai"><use href="#wa"/></svg>Scrivimi su WhatsApp</a>
-      <p class="nota">Ti risponde Giulio, di persona.</p>
+      <p class="nota">Ti risponde Giulio, di persona. · <a href="#prezzi">Vedi i prezzi</a></p>
     </div>
   </div>
 </header>
@@ -264,7 +277,8 @@ h1{font-size:clamp(46px, 12.6vw, 104px);line-height:.96;text-shadow:0 2px 30px r
       <p class="didascalia" id="did">Fisioterapista: parla lui, poi si vede il nervo.</p>
     </div>
   </div>
-  <div class="dentro"><p class="forte entra">Se il paziente capisce, si fida. E torna da te, non da un collega.</p></div>
+  <div class="dentro"><p class="forte entra">Se il paziente capisce, si fida. E torna da te, non da un collega.</p>
+    <p class="va-prezzi entra"><a class="btn2" href="#prezzi">Vedi i prezzi</a></p></div>
 </section>
 
 <!-- 4 · CHI SONO: tolta il 25 nov, si rimette dopo (copia in index-prima-25nov.html) -->
@@ -279,6 +293,7 @@ h1{font-size:clamp(46px, 12.6vw, 104px);line-height:.96;text-shadow:0 2px 30px r
       <figure class="carta entra"><div class="foto"><img src="foto/perchi-5b.webp" width="860" height="1068" loading="lazy" decoding="async" alt="Un dentista mostra a una paziente il modello di un dente"></div><div><h3>Dentista / Chirurgo&nbsp;orale</h3><ul class="zone"><li>Denti</li><li>Gengive</li><li>Radici</li><li>Mascella</li><li>Mandibola</li><li>Impianti</li></ul><p>Estrazioni, impianti e interventi, animati invece che con foto che spaventano.</p></div></figure>
       <figure class="carta entra"><div class="foto"><img src="foto/apertura-1b.webp" width="1100" height="1365" loading="lazy" decoding="async" alt="Una dottoressa spiega davanti al telefono"></div><div><h3>Altri studi medici</h3><ul class="zone"><li>Ossa</li><li>Pelle</li><li>Organi</li><li>Piede</li></ul><p>Ortopedici, dermatologi, nutrizionisti, podologi. Dimmi la zona che spieghi e ti dico se l'anatomia c'è.</p></div></figure>
     </div>
+    <p class="va-prezzi entra"><a class="btn2" href="#prezzi">Vedi i prezzi</a></p>
   </div>
 </section>
 
@@ -297,6 +312,7 @@ h1{font-size:clamp(46px, 12.6vw, 104px);line-height:.96;text-shadow:0 2px 30px r
       </ol>
       <p class="enorme entra"><span>Quanto ti costa in tempo</span>Il tempo di <em class="az">girare.</em></p>
       <p class="t entra">Tu giri, al resto penso io. Se non vuoi riprenderti da solo, vengo io in studio e giriamo i video del mese in una mattina.</p>
+      <p class="va-prezzi entra"><a class="btn2" href="#prezzi">Vedi i prezzi</a></p>
     </div>
     <div class="foto grande entra"><img src="foto/come-6b.webp" width="860" height="1068" loading="lazy" decoding="async" alt="Una postazione di montaggio: sul monitor il video del medico e il ginocchio animato"></div>
   </div>
@@ -310,6 +326,7 @@ h1{font-size:clamp(46px, 12.6vw, 104px);line-height:.96;text-shadow:0 2px 30px r
       <h2 class="entra">Il paziente riconosce il posto prima ancora di <em class="az">entrarci.</em></h2>
       <p class="t entra">Mi mandi almeno 7 foto dello studio, da angoli diversi, e un video di 15 secondi in cui giri la stanza col telefono. Lo ricostruisco in 3D e lo usiamo nei tuoi video.</p>
       <p class="prezzo entra">249&nbsp;€, oppure incluso nel pack 3 mesi.</p>
+      <p class="va-prezzi entra"><a class="btn2" href="#prezzi">Vedi i prezzi</a></p>
     </div>
     <figure class="dcs entra" data-base="3d-studio/">
       <div class="dcs-quadro">
@@ -327,11 +344,11 @@ h1{font-size:clamp(46px, 12.6vw, 104px);line-height:.96;text-shadow:0 2px 30px r
     <span class="occ entra">I prezzi</span>
     <h2 class="entra">Prezzi di lancio, fino al 31&nbsp;dicembre.</h2>
     <div class="giro entra">
-      <div class="pc"><h3>1 video</h3><b>45 €</b><p>Per provare senza impegno.</p></div>
-      <div class="pc"><h3>Pack mensile</h3><b>149 €</b><p>4 video con l'anatomia animata.</p></div>
-      <div class="pc si"><h3>Pack 3 mesi · quello che consiglio</h3><b>449 €</b><p>12 video + 3 in regalo, con l'anatomia animata, e il tuo studio ricostruito in 3D (da solo costa 249&nbsp;€).</p></div>
-      <div class="pc"><h3>Studio 3D da solo</h3><b>249 €</b><p>Il tuo studio ricostruito da 7 foto e un video di 15 secondi.</p></div>
-      <div class="pc"><h3>Gestione mensile</h3><b><small>da </small>549 €</b><p>Al mese. 3 contenuti a settimana.</p></div>
+      <a class="pc wa" href="https://wa.me/" target="_blank" rel="noopener" data-msg="Ciao Giulio, vorrei provare un video da 45 €."><h3>1 video</h3><b>45 €</b><p>Per provare senza impegno.</p><span class="vai"><svg class="wai"><use href="#wa"/></svg>Scrivimi su WhatsApp</span></a>
+      <a class="pc wa" href="https://wa.me/" target="_blank" rel="noopener" data-msg="Ciao Giulio, mi interessa il pack mensile da 149 €."><h3>Pack mensile</h3><b>149 €</b><p>4 video con l'anatomia animata.</p><span class="vai"><svg class="wai"><use href="#wa"/></svg>Scrivimi su WhatsApp</span></a>
+      <a class="pc si wa" href="https://wa.me/" target="_blank" rel="noopener" data-msg="Ciao Giulio, mi interessa il pack 3 mesi da 449 €."><h3>Pack 3 mesi · quello che consiglio</h3><b>449 €</b><p>12 video + 3 in regalo, con l'anatomia animata, e il tuo studio ricostruito in 3D (da solo costa 249&nbsp;€).</p><span class="vai"><svg class="wai"><use href="#wa"/></svg>Scrivimi su WhatsApp</span></a>
+      <a class="pc wa" href="https://wa.me/" target="_blank" rel="noopener" data-msg="Ciao Giulio, mi interessa lo studio 3D da 249 €."><h3>Studio 3D da solo</h3><b>249 €</b><p>Il tuo studio ricostruito da 7 foto e un video di 15 secondi.</p><span class="vai"><svg class="wai"><use href="#wa"/></svg>Scrivimi su WhatsApp</span></a>
+      <a class="pc wa" href="https://wa.me/" target="_blank" rel="noopener" data-msg="Ciao Giulio, vorrei sapere di più sulla gestione mensile."><h3>Gestione mensile</h3><b><small>da </small>549 €</b><p>Al mese. 3 contenuti a settimana.</p><span class="vai"><svg class="wai"><use href="#wa"/></svg>Scrivimi su WhatsApp</span></a>
     </div>
     <p class="garanzia entra">Modifiche illimitate al montaggio, finché il video è come lo vuoi.</p>
     <div class="chiama entra"><a class="wa btn" href="https://wa.me/" target="_blank" rel="noopener"><svg class="wai"><use href="#wa"/></svg>Scrivimi su WhatsApp quale ti interessa</a></div>
@@ -376,14 +393,13 @@ h1{font-size:clamp(46px, 12.6vw, 104px);line-height:.96;text-shadow:0 2px 30px r
   <p>Modelli 3D: Z-Anatomy (CC BY-SA 4.0), BodyParts3D © DBCLS.</p>
 </footer>
 
-<a class="wa wa-fisso" href="https://wa.me/" target="_blank" rel="noopener"><span><svg class="wai"><use href="#wa"/></svg>Scrivimi su WhatsApp</span></a>
+<nav class="barra" aria-label="Contatti"><a class="servizi" href="#prezzi">Servizi</a><a class="wa" href="https://wa.me/" target="_blank" rel="noopener"><svg class="wai"><use href="#wa"/></svg>Scrivimi su WhatsApp</a></nav>
 
 <script>
 (function(){
   var NUMERO = "393501903874"; /* numero WhatsApp di Giulio, senza + e senza spazi */
   var TESTO = "Ciao Giulio, vorrei sapere di più sui video con l'anatomia animata.";
-  var href = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(TESTO);
-  document.querySelectorAll("a.wa").forEach(function(a){ a.href = href; });
+  document.querySelectorAll("a.wa").forEach(function(a){ a.href = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(a.getAttribute("data-msg") || TESTO); });
 
   var H = document.documentElement, fermo = matchMedia("(prefers-reduced-motion: reduce)").matches;
   H.classList.add("js");
@@ -419,14 +435,11 @@ h1{font-size:clamp(46px, 12.6vw, 104px);line-height:.96;text-shadow:0 2px 30px r
     } else { carica("sciatica"); visto = true; prova(); }
   }
 
-  /* pulsante fisso su telefono: mai sopra un altro pulsante WhatsApp */
-  var fisso = document.querySelector(".wa-fisso");
-  if (fisso && "IntersectionObserver" in window) {
-    var nascosti = new Set(), guardati = [].slice.call(document.querySelectorAll("a.btn"));
-    function aggiorna(){ fisso.classList.toggle("si", nascosti.size === 0 && scrollY > innerHeight * .6); }
-    var o2 = new IntersectionObserver(function(v){ v.forEach(function(x){ if (x.isIntersecting) nascosti.add(x.target); else nascosti.delete(x.target); }); aggiorna(); });
-    guardati.forEach(function(g){ o2.observe(g); });
-    addEventListener("scroll", aggiorna, {passive:true});
+  /* barra fissa su telefono: compare dopo la prima schermata e resta */
+  var barra = document.querySelector(".barra");
+  if (barra) {
+    function aggiorna(){ barra.classList.toggle("si", scrollY > innerHeight * .6); }
+    addEventListener("scroll", aggiorna, {passive:true}); aggiorna();
   }
 
   /* 7 · studio 3D: precaricato quando ti avvicini, parte al primo tocco */
