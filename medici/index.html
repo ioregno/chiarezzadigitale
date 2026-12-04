@@ -173,9 +173,11 @@ h1{font-size:clamp(46px, 12.6vw, 104px);line-height:.96;text-shadow:0 2px 30px r
 .piede{display:grid;gap:8px;background:var(--buio);padding:26px var(--gr) calc(max(26px, env(safe-area-inset-bottom,0px)) + 60px) var(--gl);font-size:12.5px;color:rgba(243,239,230,.5);border-top:1px solid rgba(243,239,230,.1)}
 .piede p{margin:0}
 .wa-fisso{position:fixed;z-index:40;left:0;right:0;bottom:0;display:flex;justify-content:flex-end;text-decoration:none;padding:9px var(--gr) max(9px, env(safe-area-inset-bottom,0px)) var(--gl);
-  background:#0C0E28;border-top:1px solid rgba(243,239,230,.12);visibility:hidden;transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1), visibility .35s}
+  background:#0C0E28;border-top:1px solid rgba(243,239,230,.12);visibility:hidden;opacity:0;pointer-events:none;transition:opacity .25s ease, visibility .25s}
 .wa-fisso span{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;background:var(--ambra);color:#14173D;font-weight:600;font-size:14.5px}
-.wa-fisso.si{visibility:visible;transform:none}
+.wa-fisso.si{visibility:visible;opacity:1;pointer-events:auto}
+/* telefono: niente grana in sovrimpressione (su iPhone fa saltare la barra fissa) */
+@media (hover:none){.grana{display:none}}
 
 @media (min-width:900px){
   :root{--gl:max(56px, env(safe-area-inset-left,0px)); --gr:max(56px, env(safe-area-inset-right,0px))}
