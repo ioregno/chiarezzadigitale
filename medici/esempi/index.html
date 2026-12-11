@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<!--
+  DOTTOR CUT · pagina "esempi" da mandare in DM (8 dic 2026, bozza v1). 11 dic: + Serrao, Moscatelli, Pandimiglio, Zanolini, numeri Trotta all'11 dic.
+  Stile preso dalla landing v9 (notte #14173D, crema #F3EFE6, azzurro #8DB8FF, ambra #F5C451).
+  PER AGGIUNGERE UN ESEMPIO: una riga in TROTTA o in ESEMPI qui sotto, piu' i file in video/.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dottor Cut · esempi</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14173D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --notte:#14173D; --buio:#0C0E28; --crema:#F3EFE6; --velo:rgba(243,239,230,.68); --ambra:#F5C451; --azzurro:#8DB8FF; --linea:rgba(243,239,230,.15);
+  --serif:"Instrument Serif","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:"Hanken Grotesk","Helvetica Neue","Segoe UI",sans-serif;
+  --gl:max(20px, env(safe-area-inset-left,0px)); --gr:max(20px, env(safe-area-inset-right,0px));
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--notte);overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--notte);color:var(--crema);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip;counter-reset:sez}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ambra);outline-offset:3px;border-radius:6px}
+.az{color:var(--azzurro);font-style:italic}
+
+.sez{position:relative;padding:clamp(84px, 12vw, 160px) var(--gr) clamp(84px, 12vw, 160px) var(--gl)}
+.sez.buia{background:var(--buio)}
+.dentro{max-width:1160px;margin:0 auto}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:400;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(46px, 12vw, 96px);line-height:.98}
+h2{font-size:clamp(38px, 9.4vw, 72px);line-height:1}
+.occ{display:flex;align-items:center;gap:16px;font-size:clamp(15px, 4.2vw, 20px);font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--azzurro);margin:0 0 30px;counter-increment:sez}
+.occ::before{content:counter(sez, decimal-leading-zero);font-family:var(--serif);font-weight:400;letter-spacing:0;font-size:clamp(42px, 11vw, 68px);line-height:1;color:var(--crema)}
+.occ::after{content:"";flex:1;height:1px;background:var(--linea);min-width:24px}
+.t{font-size:clamp(17.5px, 1.6vw, 20px);line-height:1.65;color:rgba(243,239,230,.84);max-width:32em;margin:28px 0 0;text-wrap:pretty}
+.forte{font-family:var(--serif);font-size:clamp(30px, 7.4vw, 48px);line-height:1.1;margin:64px 0 0;text-wrap:balance;max-width:20em}
+.nota{margin:14px 0 0;font-size:13.5px;color:var(--velo)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:999px;background:var(--ambra);color:#14173D;
+  font-weight:600;font-size:17px;text-decoration:none;text-align:center;box-shadow:0 10px 40px rgba(245,196,81,.25);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.btn:hover{transform:translateY(-2px)}
+.wai{width:1.15em;height:1.15em;flex:none}
+
+/* apertura */
+.eroe{padding:max(16px, env(safe-area-inset-top,0px)) var(--gr) clamp(70px, 10vw, 120px) var(--gl);background:radial-gradient(120% 70% at 80% 0%, rgba(141,184,255,.16), transparent 60%), var(--notte)}
+.logo{margin:0 0 clamp(64px, 14vw, 130px);min-height:42px;display:flex;align-items:center;font-weight:800;font-size:clamp(20px, 5.6vw, 26px);letter-spacing:.06em;line-height:1;text-shadow:0 0 18px rgba(245,196,81,.55), 0 0 2px rgba(245,196,81,.6)}
+.eroe .t{margin-top:30px}
+
+/* cornice telefono */
+.tel{position:relative;aspect-ratio:9/16;border-radius:30px;border:6px solid #07081c;overflow:hidden;background:#05061a;
+  box-shadow:0 0 0 1px rgba(243,239,230,.18), 0 30px 70px rgba(0,0,0,.55), 0 0 110px rgba(141,184,255,.16)}
+.tel video,.tel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tel .vai{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;background:linear-gradient(to top, rgba(7,8,28,.55), transparent 45%);cursor:pointer;display:grid;place-items:end center}
+.tel .vai span{margin-bottom:22px;display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;background:var(--crema);color:var(--notte);font-weight:600;font-size:16px;line-height:1;box-shadow:0 10px 40px rgba(8,9,30,.45)}
+.tel .vai span::before{content:"";border-left:12px solid var(--notte);border-top:8px solid transparent;border-bottom:8px solid transparent}
+.tel.gira .vai,.tel.gira img{display:none}
+.tel .vuoto{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font-size:15px;color:var(--velo);border:1px dashed rgba(243,239,230,.35);border-radius:24px;margin:10px}
+
+/* 1 · i due reel con i numeri */
+.casi{display:grid;gap:72px;margin-top:60px}
+.caso{display:grid;gap:26px;justify-items:center}
+.caso .tel{width:min(78vw, 340px)}
+.caso .dati{width:100%;max-width:440px}
+.caso h3{font-size:clamp(32px, 8vw, 44px);line-height:1}
+.caso .quando{margin:8px 0 0;font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--azzurro)}
+.numeri{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.numeri li{padding:16px 16px 14px;border:1px solid var(--linea);border-radius:18px;background:linear-gradient(160deg, rgba(243,239,230,.06), rgba(243,239,230,0) 70%)}
+.numeri b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(34px, 9vw, 46px);line-height:1;font-variant-numeric:tabular-nums}
+.numeri span{display:block;margin-top:6px;font-size:14px;color:var(--velo)}
+.numeri li:first-child{grid-column:1 / -1}
+.numeri li:first-child b{font-size:clamp(52px, 14vw, 72px);color:var(--azzurro)}
+@media (min-width:860px){
+  .casi{grid-template-columns:1fr 1fr;gap:48px}
+}
+
+/* 2 · le animazioni */
+.griglia{display:grid;grid-template-columns:1fr 1fr;gap:26px 14px;margin-top:56px}
+.es{margin:0;min-width:0}
+.es .tel{border-width:4px;border-radius:20px;box-shadow:0 0 0 1px rgba(243,239,230,.16), 0 18px 40px rgba(0,0,0,.5)}
+.es figcaption{margin-top:12px}
+.es figcaption b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(21px, 5.4vw, 27px);line-height:1.08;text-wrap:balance}
+.es figcaption span{display:block;margin-top:5px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--azzurro)}
+@media (min-width:760px){ .griglia{grid-template-columns:repeat(4, 1fr);gap:40px 22px} }
+
+/* 3 · come funziona */
+.lista{list-style:none;margin:48px 0 0;padding:0;display:grid;gap:28px;counter-reset:n;max-width:34em}
+.lista li{counter-increment:n;display:grid;grid-template-columns:44px 1fr;gap:18px;font-size:clamp(20px, 5.4vw, 24px);line-height:1.4;align-items:start}
+.lista li::before{content:counter(n);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(141,184,255,.18);color:var(--azzurro);font-weight:600;font-size:18px}
+.lista small{display:block;color:var(--velo);font-size:16.5px;margin-top:4px}
+
+/* chiusura */
+.fine h2{max-width:12em}
+.chiama{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:44px}
+footer{padding:34px var(--gr) max(34px, env(safe-area-inset-bottom,0px) + 20px) var(--gl);border-top:1px solid var(--linea);font-size:13px;color:var(--velo)}
+footer p{margin:0 auto;max-width:1160px}
+footer p + p{margin-top:6px}
+
+@media (prefers-reduced-motion:no-preference){
+  .js .entra{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1)}
+  .js .entra.visto{opacity:1;transform:none}
+}
+
+/* aggiunte 8 dic sera */
+.barrato{display:inline-block;margin-bottom:18px;font-size:clamp(17px, 4.8vw, 22px);font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:line-through;text-decoration-color:var(--ambra);text-decoration-thickness:3px}
+.btn2{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid rgba(243,239,230,.4);color:var(--crema);text-decoration:none;font-weight:600;font-size:16px;transition:border-color .3s}
+.btn2:hover{border-color:var(--crema)}
+.va{margin:36px 0 0}
+.btn2.ig{margin-top:18px}
+a.vai{text-decoration:none}
+.coppie{display:grid;gap:72px;margin-top:60px}
+.coppia{display:grid;gap:22px;justify-items:center}
+.coppia .col{width:min(78vw, 340px)}
+.coppia .dati{width:100%;max-width:440px;text-align:center}
+.coppia h3{font-size:clamp(30px, 7.6vw, 40px);line-height:1}
+.coppia .quando{margin:8px 0 0;font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--azzurro)}
+.schede{display:flex;gap:6px;margin-top:16px;padding:4px;border-radius:999px;background:rgba(243,239,230,.08)}
+.schede button{flex:1;min-height:46px;padding:0 8px;border:0;border-radius:999px;background:none;color:var(--velo);font:600 15px/1 var(--sans);cursor:pointer;transition:background .25s, color .25s}
+.schede button[aria-selected="true"]{background:var(--crema);color:var(--notte)}
+@media (min-width:860px){ .coppie{grid-template-columns:1fr 1fr;gap:48px} }
+.giro{display:grid;gap:12px;margin:48px 0 0}
+.pc{border-radius:24px;border:1px solid var(--linea);padding:26px 22px 28px;display:flex;flex-direction:column;background:linear-gradient(160deg, #20286a, #151946)}
+.pc.si{background:var(--crema);color:var(--notte);border-color:var(--crema)}
+.pc h3{margin:0;font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
+.pc b{display:block;margin:14px 0 0;font-family:var(--serif);font-weight:400;font-size:64px;line-height:.9}
+.pc b small{font-size:.32em;font-family:var(--sans);font-weight:500}
+.pc p{margin:auto 0 0;padding-top:18px;font-size:16px;line-height:1.5;opacity:.86}
+a.pc{text-decoration:none;color:inherit;transition:transform .3s cubic-bezier(.2,.8,.2,1), border-color .3s}
+a.pc:hover{transform:translateY(-3px);border-color:rgba(245,196,81,.6)}
+.pc .vai{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-weight:600;font-size:15px;color:var(--ambra)}
+.pc.si .vai{color:var(--notte)}
+@media (min-width:860px){ .giro{grid-template-columns:repeat(3, 1fr)} }
+.garanzia{margin:22px 0 0;font-size:17px;line-height:1.45}
+.tag{margin:0 0 -10px;font-size:16px;font-weight:600;color:var(--crema);justify-self:center;padding:8px 16px;border-radius:999px;background:rgba(141,184,255,.16)}
+.fatto{margin:12px 0 0;font-size:15px;color:var(--velo)}
+.pc p.spunta{margin:14px 0 0;padding:0 0 0 30px;position:relative;font-size:15px;font-weight:600;opacity:1}
+.pc p.spunta::before{content:"";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:rgba(141,184,255,.22) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238DB8FF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/13px no-repeat}
+.pc.si p.spunta::before{background-color:#14173D}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ico-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></symbol></svg>
+
+<header class="eroe">
+  <div class="dentro">
+    <p class="logo">DOTTOR CUT</p>
+    <span class="barrato">Balletti · Trend · Scenette</span>
+    <h1>Basta video che ti mettono in <span class="az">imbarazzo.</span></h1>
+    <p class="t">Niente balletti, niente trend: tu che fai il medico, e l'anatomia animata che mostra quello che spieghi.</p>
+    <p class="va"><a class="btn2" href="#lavori">Guarda i lavori</a></p>
+  </div>
+</header>
+
+<section class="sez buia" id="lavori">
+  <div class="dentro">
+    <p class="occ">I numeri</p>
+    <h2>Cosa è successo sul profilo di un <span class="az">fisioterapista</span>.</h2>
+    <p class="t">Lui apre il video in camera. Da lì in poi sono animazioni 3D, con la sua voce clonata.</p>
+    <div class="casi" id="casi"></div>
+    <p class="nota">Numeri di Instagram aggiornati all'11 dicembre 2026.</p>
+  </div>
+</section>
+
+<section class="sez">
+  <div class="dentro">
+    <p class="occ">Prima e dopo</p>
+    <h2>Lo stesso reel, prima e <span class="az">dopo</span>.</h2>
+    <p class="t">È lo stesso reel, con la stessa voce. Spesso la frase più forte arriva a metà o alla fine, quando molti hanno già scrollato.</p>
+    <p class="t">Se serve la sposto nei primi 10 secondi, e sopra ci metto l'anatomia animata di quello che dici.</p>
+    <p class="t">Tocca Prima o Dopo e ascolta.</p>
+    <p class="t" style="padding:16px 18px;border:1px solid var(--linea);border-radius:16px;font-size:16px;line-height:1.5"><strong>Una nota sulla qualità.</strong> Questi video li ho montati partendo dai reel già pubblicati su Instagram, non dai file originali. Per questo l'immagine può essere meno nitida di quella che avresti con il tuo file originale.</p>
+    <div class="coppie" id="coppie"></div>
+  </div>
+</section>
+
+<section class="sez buia" id="prezzi">
+  <div class="dentro">
+    <p class="occ">I prezzi</p>
+    <h2>Prezzi di lancio, fino al 31&nbsp;dicembre.</h2>
+    <div class="giro">
+      <a class="pc wa" href="https://wa.me/" target="_blank" rel="noopener" data-msg="Ciao Giulio, vorrei provare un video da 45 €."><h3>1 video</h3><b>45 €</b><p>Per provare senza impegno. Fino a 90 secondi.</p><p class="spunta">Modifiche illimitate al montaggio</p><span class="vai"><svg class="wai" aria-hidden="true"><use href="#ico-wa"/></svg>Scrivimi su WhatsApp</span></a>
+      <a class="pc wa" href="https://wa.me/" target="_blank" rel="noopener" data-msg="Ciao Giulio, mi interessa un video a settimana, 159 € al mese."><h3>Un video a settimana</h3><b>159 €</b><p>4 video in un mese, con l'anatomia animata.</p><p class="spunta">Modifiche illimitate al montaggio</p><span class="vai"><svg class="wai" aria-hidden="true"><use href="#ico-wa"/></svg>Scrivimi su WhatsApp</span></a>
+      <a class="pc si wa" href="https://wa.me/" target="_blank" rel="noopener" data-msg="Ciao Giulio, mi interessa il pack Senza Pensieri da 449 €."><h3>Pack Senza Pensieri · quello che consiglio</h3><b>449 €</b><p>13 video in 2 mesi. Con l'anatomia animata e il tuo studio ricostruito in 3D.</p><p class="spunta">Modifiche illimitate al montaggio</p><span class="vai"><svg class="wai" aria-hidden="true"><use href="#ico-wa"/></svg>Scrivimi su WhatsApp</span></a>
+      <a class="pc wa" href="https://wa.me/" target="_blank" rel="noopener" data-msg="Ciao Giulio, mi interessa lo studio 3D da 249 €."><h3>Studio 3D da solo</h3><b>249 €</b><p>Il tuo studio ricostruito da 7 foto e un video di 15 secondi.</p><span class="vai"><svg class="wai" aria-hidden="true"><use href="#ico-wa"/></svg>Scrivimi su WhatsApp</span></a>
+      <a class="pc wa" href="https://wa.me/" target="_blank" rel="noopener" data-msg="Ciao Giulio, vorrei sapere di più sulla gestione mensile."><h3>Gestione mensile</h3><b><small>da </small>549 €</b><p>3 contenuti a settimana: 2 video e un post. Fino a 2 social.</p><p class="spunta">Modifiche illimitate al montaggio</p><span class="vai"><svg class="wai" aria-hidden="true"><use href="#ico-wa"/></svg>Scrivimi su WhatsApp</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sez fine">
+  <div class="dentro">
+    <h2>Il prossimo video lo facciamo <span class="az">insieme?</span></h2>
+    <p class="t">Scrivimi l'argomento che vorresti spiegare. Ti dico come lo farei.</p>
+    <div class="chiama">
+      <a class="btn wa" href="https://wa.me/" target="_blank" rel="noopener"><svg class="wai" aria-hidden="true"><use href="#ico-wa"/></svg>Scrivimi su WhatsApp</a>
+      <p class="nota">Ti risponde Giulio, di persona.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Dottor Cut · Giulio Giovannotti, video editor</p>
+  <p>Modelli anatomici: BodyParts3D © DBCLS, licenza CC BY 4.0.</p>
+</footer>
+
+<script>
+document.documentElement.classList.add("js");
+var NUMERO = "393501903874", TESTO = "Ciao Giulio, ho visto i tuoi lavori.";
+
+/* I due reel di Trotta: link = indirizzo del reel su Instagram ("" = niente pulsante). */
+var TROTTA = [
+  { titolo:"Dolore alla spalla", quando:"Pubblicato il 6 dicembre", video:"video/trotta-spalla.mp4", poster:"video/trotta-spalla.jpg", link:"https://www.instagram.com/studiofisioterapico_trotta/reel/DgnNfOxgPYy/",
+    numeri:[["54.000","visualizzazioni"],["865","salvataggi"],["450","nuovi follower"]] },
+  { titolo:"Fascite plantare", quando:"Pubblicato il 30 novembre", video:"video/trotta-fascite.mp4", poster:"video/trotta-fascite.jpg", link:"https://www.instagram.com/studiofisioterapico_trotta/reel/DgX1SNRgSyN/",
+    numeri:[["13.000","visualizzazioni"],["211","salvataggi"],["122","nuovi follower"]] }
+];
+
+/* Prima e dopo: una riga per medico. File in video/: <file>-prima.mp4/.jpg e <file>-dopo.mp4/.jpg */
+var COPPIE = [
+  { file:"frison",      titolo:"Dolore femoro-rotuleo",           per:"Fisioterapista" },
+  { file:"dentifix",    titolo:"Ponte su impianti",               per:"Dentista" },
+  { file:"serrao",      titolo:"Protesi d'anca mini invasiva",    per:"Ortopedico" },
+  { file:"moscatelli",  titolo:"Denti da latte",                  per:"Dentista" },
+  { file:"pandimiglio", titolo:"Sbiancamento e smalto consumato", per:"Dentista" }
+];
+
+function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+var tutti = [];
+var casi = document.getElementById("casi");
+TROTTA.forEach(function(c){
+  var art = el("article", "caso entra");
+  art.appendChild(el("p", "tag", "@studiofisioterapico_trotta"));
+  var tel = el("div", "tel");
+  var img = el("img"); img.src = c.poster; img.alt = "Fermo immagine del reel: " + c.titolo; img.loading = "lazy";
+  if (c.video){
+    var v = el("video"); v.preload = "none"; v.playsInline = true; v.setAttribute("playsinline", ""); v.poster = c.poster; v.src = c.video; tutti.push(v);
+    var b = el("button", "vai"); b.type = "button"; b.setAttribute("aria-label", "Guarda il reel: " + c.titolo);
+    b.appendChild(el("span", "", "Guarda il reel"));
+    b.addEventListener("click", function(){
+      tutti.forEach(function(o){ if (o !== v) o.pause(); });
+      tel.classList.add("gira"); v.controls = true;
+      var p = v.play(); if (p && p.catch) p.catch(function(){});
+    });
+    tel.appendChild(v); tel.appendChild(img); tel.appendChild(b);
+  } else {
+    tel.appendChild(img);
+    if (c.link){
+      var a2 = el("a", "vai"); a2.href = c.link; a2.target = "_blank"; a2.rel = "noopener"; a2.setAttribute("aria-label", "Guarda il reel su Instagram: " + c.titolo);
+      a2.appendChild(el("span", "", "Guarda su Instagram")); tel.appendChild(a2);
+    }
+  }
+  var dati = el("div", "dati");
+  dati.appendChild(el("h3", "", c.titolo));
+  dati.appendChild(el("p", "quando", c.quando));
+  dati.appendChild(el("p", "fatto", "Animazioni 3D e voce clonata"));
+  var ul = el("ul", "numeri");
+  c.numeri.forEach(function(n){ var li = el("li"); li.appendChild(el("b", "", n[0])); li.appendChild(el("span", "", n[1])); ul.appendChild(li); });
+  dati.appendChild(ul);
+  art.appendChild(tel); art.appendChild(dati);
+  casi.appendChild(art);
+});
+
+/* prima e dopo: un telefono, due schede, audio al tocco */
+var coppie = document.getElementById("coppie");
+COPPIE.forEach(function(x){
+  var art = el("article", "coppia entra");
+  var tel = el("div", "tel");
+  var v = el("video"); v.preload = "none"; v.playsInline = true; v.setAttribute("playsinline", ""); tutti.push(v);
+  var img = el("img"); img.alt = ""; img.loading = "lazy";
+  var b = el("button", "vai"); b.type = "button"; var bs = el("span", "", "Guarda il dopo"); b.appendChild(bs);
+  tel.appendChild(v); tel.appendChild(img); tel.appendChild(b);
+  var schede = el("div", "schede"); schede.setAttribute("role", "tablist"); schede.setAttribute("aria-label", "Prima o dopo");
+  var bp = el("button", "", "Prima"), bd = el("button", "", "Dopo");
+  [bp, bd].forEach(function(k){ k.type = "button"; k.setAttribute("role", "tab"); schede.appendChild(k); });
+  var quale = "dopo";
+  function mostra(q, parti){
+    quale = q;
+    bp.setAttribute("aria-selected", q === "prima"); bd.setAttribute("aria-selected", q === "dopo");
+    v.pause(); v.controls = false; tel.classList.remove("gira");
+    v.poster = "video/" + x.file + "-" + q + ".jpg"; img.src = v.poster; v.src = "video/" + x.file + "-" + q + ".mp4";
+    bs.textContent = q === "prima" ? "Guarda il prima" : "Guarda il dopo";
+    b.setAttribute("aria-label", bs.textContent + ": " + x.titolo);
+    if (parti) vai();
+  }
+  function vai(){
+    tutti.forEach(function(o){ if (o !== v) o.pause(); });
+    tel.classList.add("gira"); v.controls = true;
+    var p = v.play(); if (p && p.catch) p.catch(function(){});
+  }
+  b.addEventListener("click", vai);
+  bp.addEventListener("click", function(){ if (quale !== "prima") mostra("prima", true); });
+  bd.addEventListener("click", function(){ if (quale !== "dopo") mostra("dopo", true); });
+  mostra("dopo", false);
+  var cap = el("div", "dati"); cap.appendChild(el("h3", "", x.titolo)); cap.appendChild(el("p", "quando", x.per));
+  var col = el("div", "col"); col.appendChild(tel); col.appendChild(schede);
+  art.appendChild(col); art.appendChild(cap);
+  coppie.appendChild(art);
+});
+
+if ("IntersectionObserver" in window){
+  var ent = new IntersectionObserver(function(voci){
+    voci.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("visto"); ent.unobserve(e.target); } });
+  }, { threshold:.12 });
+  document.querySelectorAll(".entra").forEach(function(n){ ent.observe(n); });
+} else {
+  document.querySelectorAll(".entra").forEach(function(n){ n.classList.add("visto"); });
+}
+
+document.querySelectorAll("a.wa").forEach(function(a){ a.href = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(a.getAttribute("data-msg") || TESTO); });
+</script>
+</body>
+</html>
