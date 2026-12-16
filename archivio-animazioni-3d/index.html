@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dottor Cut · animazioni 3D per fisioterapisti e osteopati</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14173D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --notte:#14173D; --buio:#0C0E28; --crema:#F3EFE6; --velo:rgba(243,239,230,.68); --ambra:#F5C451; --azzurro:#8DB8FF; --linea:rgba(243,239,230,.15);
+  --serif:"Instrument Serif","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:"Hanken Grotesk","Helvetica Neue","Segoe UI",sans-serif;
+  --gl:max(20px, env(safe-area-inset-left,0px)); --gr:max(20px, env(safe-area-inset-right,0px));
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--notte);overflow-x:clip;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--notte);color:var(--crema);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip;counter-reset:sez}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ambra);outline-offset:3px;border-radius:6px}
+.az{color:var(--azzurro);font-style:italic}
+.seg{color:var(--ambra);border-bottom:1px dashed rgba(245,196,81,.6)}
+
+.bozza{margin:0;padding:calc(8px + env(safe-area-inset-top,0px)) var(--gr) 8px var(--gl);background:var(--ambra);color:#14173D;font-size:13.5px;font-weight:600;text-align:center;line-height:1.35}
+
+.sez{position:relative;padding:clamp(76px, 11vw, 140px) var(--gr) clamp(76px, 11vw, 140px) var(--gl)}
+.sez.buia{background:var(--buio)}
+.dentro{max-width:1160px;margin:0 auto}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:400;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(38px, 9.6vw, 76px);line-height:1.02;max-width:13em}
+h2{font-size:clamp(36px, 9vw, 68px);line-height:1.02}
+.occ{display:flex;align-items:center;gap:16px;font-size:clamp(15px, 4.2vw, 20px);font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--azzurro);margin:0 0 30px;counter-increment:sez}
+.occ::before{content:counter(sez, decimal-leading-zero);font-family:var(--serif);font-weight:400;letter-spacing:0;font-size:clamp(42px, 11vw, 68px);line-height:1;color:var(--crema)}
+.occ::after{content:"";flex:1;height:1px;background:var(--linea);min-width:24px}
+.t{font-size:clamp(17.5px, 1.6vw, 20px);line-height:1.65;color:rgba(243,239,230,.84);max-width:32em;margin:24px 0 0;text-wrap:pretty}
+.nota{margin:14px 0 0;font-size:14px;color:var(--velo);max-width:36em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:999px;background:var(--ambra);color:#14173D;border:0;cursor:pointer;
+  font-weight:600;font-size:17px;text-decoration:none;text-align:center;box-shadow:0 10px 40px rgba(245,196,81,.25);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.btn:hover{transform:translateY(-2px)}
+.btn2{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;border:1px solid rgba(243,239,230,.4);background:none;color:var(--crema);text-decoration:none;font-weight:600;font-size:16.5px;cursor:pointer;transition:border-color .3s}
+.btn2:hover{border-color:var(--crema)}
+
+/* apertura: titolo corto, subito le dieci */
+.eroe{padding:24px var(--gr) clamp(70px, 10vw, 120px) var(--gl);background:radial-gradient(120% 50% at 85% 0%, rgba(141,184,255,.18), transparent 60%), var(--notte)}
+.logo{margin:0 0 10px;min-height:42px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:clamp(20px, 5.6vw, 26px);letter-spacing:.06em;line-height:1;text-shadow:0 0 18px rgba(245,196,81,.55), 0 0 2px rgba(245,196,81,.6)}
+.sopra{margin:0 0 clamp(34px, 6vw, 60px);text-align:center;text-wrap:balance;line-height:1.4;font-size:clamp(14px, 3.9vw, 17px);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--azzurro)}
+.eroe .t{margin-top:20px}
+.eroe .t b{color:var(--crema);font-weight:600}
+.eroe .gruppo{margin-top:40px}
+.eroe .gruppo + .clip{margin-top:16px}
+.eroe .nota{margin-top:18px}
+.pd{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:30px 0 0;max-width:460px}
+.pd figure{margin:0;position:relative}
+.pd img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;box-shadow:0 0 0 1px rgba(243,239,230,.18), 0 16px 36px rgba(0,0,0,.45)}
+.pd figcaption{margin-top:10px;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--velo)}
+.pd .dopo img{box-shadow:0 0 0 2px var(--ambra), 0 16px 36px rgba(0,0,0,.45)}
+.pd .dopo figcaption{color:var(--ambra)}
+.t.gratis{margin-top:34px;font-size:clamp(20px, 5.4vw, 24px)}
+.scegli{margin:22px 0 0;max-width:34em;padding:18px 20px;border-radius:16px;border:2px solid var(--azzurro);background:rgba(141,184,255,.1);font-size:16.5px;line-height:1.5;color:rgba(243,239,230,.9)}
+.scegli b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(26px, 7vw, 32px);line-height:1.1;color:var(--crema);margin-bottom:6px}
+.prova{margin:22px 0 0;max-width:32em;padding-left:16px;border-left:3px solid var(--ambra);font-size:17.5px;line-height:1.5;color:rgba(243,239,230,.84)}
+.prova b{color:var(--crema);font-weight:700}
+.prova a{color:var(--azzurro);font-weight:600;text-underline-offset:4px;white-space:nowrap}
+.richiamo{margin:34px 0 0;font-size:17px;font-weight:600}
+.richiamo a{color:var(--azzurro);text-underline-offset:4px}
+.avviso{margin:40px 0 0;max-width:34em;padding:16px 18px;border-radius:16px;border:1px solid rgba(245,196,81,.45);background:rgba(245,196,81,.07);font-size:16.5px;line-height:1.5;color:rgba(243,239,230,.9)}
+.avviso b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15;color:var(--ambra);margin-bottom:4px}
+
+/* le clip */
+.clip{display:grid;grid-template-columns:1fr 1fr;gap:26px 12px;margin-top:34px}
+@media (min-width:760px){ .clip{grid-template-columns:repeat(3, 1fr);gap:34px 20px} }
+@media (min-width:1000px){ .clip{grid-template-columns:repeat(5, 1fr);gap:36px 18px} }
+.c{margin:0;min-width:0;display:flex;flex-direction:column}
+.c .q{position:relative;display:block;width:100%;padding:0;border:0;aspect-ratio:9/8;border-radius:16px;overflow:hidden;background:#0a0c26;cursor:pointer;
+  box-shadow:0 0 0 1px rgba(243,239,230,.16), 0 16px 36px rgba(0,0,0,.45);transition:box-shadow .25s}
+.c .q img,.c .q video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c .q .play{position:absolute;right:10px;bottom:10px;width:40px;height:40px;border-radius:50%;background:rgba(243,239,230,.94);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.4);transition:opacity .25s}
+.c .q .play::before{content:"";margin-left:3px;border-left:12px solid var(--notte);border-top:8px solid transparent;border-bottom:8px solid transparent}
+.c.gira .q .play{opacity:0}
+.c .q .dur{position:absolute;left:10px;bottom:10px;padding:3px 8px;border-radius:6px;background:rgba(7,8,28,.72);font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.c .q .num{position:absolute;left:10px;top:10px;min-width:30px;height:30px;padding:0 8px;border-radius:999px;background:rgba(7,8,28,.78);display:grid;place-items:center;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.c figcaption{margin-top:10px;font-family:var(--serif);font-size:clamp(21px, 5.4vw, 25px);line-height:1.1;text-wrap:balance}
+
+/* le altre: piu' piccole */
+.gruppo{margin:44px 0 0;font-family:var(--sans);font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--azzurro);display:flex;align-items:center;gap:12px}
+.gruppo span{font-weight:500;letter-spacing:.02em;text-transform:none;color:var(--velo)}
+.clip.piccole{grid-template-columns:repeat(3, 1fr);gap:18px 10px;margin-top:18px}
+@media (min-width:620px){ .clip.piccole{grid-template-columns:repeat(4, 1fr)} }
+@media (min-width:860px){ .clip.piccole{grid-template-columns:repeat(6, 1fr);gap:22px 14px} }
+@media (min-width:1100px){ .clip.piccole{grid-template-columns:repeat(8, 1fr)} }
+.piccole .c .q{border-radius:11px;box-shadow:0 0 0 1px rgba(243,239,230,.14)}
+.piccole .c .q .play{right:6px;bottom:6px;width:26px;height:26px}
+.piccole .c .q .play::before{margin-left:2px;border-left-width:8px;border-top-width:5px;border-bottom-width:5px}
+.piccole .c .q .dur{display:none}
+.piccole .c figcaption{margin-top:7px;font-family:var(--sans);font-size:13px;line-height:1.25;color:rgba(243,239,230,.86)}
+.spec{display:flex;gap:8px;margin:14px calc(-1 * var(--gr)) 0 calc(-1 * var(--gl));padding:4px var(--gr) 10px var(--gl);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+.spec::-webkit-scrollbar{display:none}
+.spec button{flex:none;scroll-snap-align:start;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid rgba(243,239,230,.28);background:none;color:var(--crema);font-weight:600;font-size:16px;cursor:pointer;white-space:nowrap;transition:background .25s, color .25s, border-color .25s}
+.spec button i{font-style:normal;font-weight:500;opacity:.6;margin-left:6px;font-variant-numeric:tabular-nums}
+.spec button[aria-selected="true"]{background:var(--crema);color:var(--notte);border-color:var(--crema)}
+
+/* esempi */
+.totale{margin:40px 0 0;display:flex;flex-direction:column;gap:6px}
+.totale b{font-family:var(--serif);font-weight:400;font-size:clamp(68px, 20vw, 150px);line-height:.9;letter-spacing:-.02em;color:var(--crema);font-variant-numeric:tabular-nums}
+.totale b i,.conta b i{font-style:italic;color:var(--azzurro);font-size:.5em;letter-spacing:0;margin-left:.12em}
+.totale > span{font-size:clamp(16px, 4.4vw, 20px);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--azzurro)}
+.totale > .sotto{margin-top:6px;font-size:16px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--velo)}
+.totale > .sotto .n{font-family:var(--serif);font-size:34px;line-height:1;color:var(--crema);margin-right:6px}
+.esempi{display:grid;gap:64px;margin-top:56px}
+@media (min-width:980px){ .esempi{grid-template-columns:repeat(3, 1fr);gap:40px} }
+.es{min-width:0}
+.es h3{font-size:clamp(28px, 7.4vw, 34px);line-height:1.08;display:flex;gap:12px;align-items:baseline}
+.es h3 small{font-family:var(--sans);font-size:14px;font-weight:700;letter-spacing:.1em;color:var(--azzurro)}
+.es-r{display:grid;grid-template-columns:1.22fr 1fr;gap:14px;align-items:end;margin-top:20px}
+.tel{position:relative;width:100%;aspect-ratio:9/16;border-radius:24px;border:5px solid #07081c;overflow:hidden;background:#05061a;
+  box-shadow:0 0 0 1px rgba(243,239,230,.2), 0 30px 70px rgba(0,0,0,.55), 0 0 90px rgba(141,184,255,.16)}
+.tel img,.tel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tel .via{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}
+.tel .play{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:rgba(243,239,230,.94);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.tel .play::before{content:"";margin-left:5px;border-left:18px solid var(--notte);border-top:11px solid transparent;border-bottom:11px solid transparent}
+.tel .audio{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);white-space:nowrap;padding:4px 10px;border-radius:999px;background:rgba(7,8,28,.78);font-size:12.5px;font-weight:600}
+.cop{margin:0}
+.cop img{width:100%;aspect-ratio:391/521;object-fit:cover;border-radius:12px;box-shadow:0 0 0 1px rgba(243,239,230,.2), 0 14px 30px rgba(0,0,0,.45)}
+.cop figcaption{margin-top:8px;font-size:12.5px;line-height:1.3;color:var(--velo)}
+.conta{margin:22px 0 0;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.conta b{font-family:var(--serif);font-weight:400;font-size:clamp(52px, 14vw, 64px);line-height:1;color:var(--crema);font-variant-numeric:tabular-nums}
+.conta > span{font-size:15px;color:var(--velo)}
+.viste{margin:8px 0 0;font-size:15px;color:var(--velo);display:flex;align-items:baseline;gap:8px}
+.viste b{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1;color:var(--crema);font-variant-numeric:tabular-nums}
+.mini{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.mini li{padding:7px 13px;border-radius:999px;border:1px solid rgba(243,239,230,.22);font-size:14.5px;color:var(--velo)}
+.mini b{color:var(--crema);font-weight:700;font-variant-numeric:tabular-nums;margin-right:5px}
+.link{display:inline-flex;align-items:center;gap:8px;min-height:48px;margin-top:10px;font-weight:600;color:var(--azzurro);text-underline-offset:4px}
+
+.altri{display:grid;grid-template-columns:1fr 1fr;gap:28px 14px;margin-top:20px;max-width:560px}
+.altri figure{margin:0;min-width:0}
+.altri figcaption{margin-top:12px;font-family:var(--serif);font-size:clamp(21px, 5.4vw, 25px);line-height:1.1;text-wrap:balance}
+.altri figcaption small{display:block;margin-top:5px;font-family:var(--sans);font-size:13.5px;color:var(--velo)}
+
+/* prezzi */
+.prezzi{display:grid;gap:14px;margin-top:44px}
+@media (min-width:700px){ .prezzi{grid-template-columns:repeat(2, 1fr)} }
+@media (min-width:1060px){ .prezzi{grid-template-columns:repeat(4, 1fr)} }
+.pc{padding:24px 22px 26px;border-radius:20px;border:1px solid var(--linea);background:rgba(243,239,230,.04)}
+.pc h3{font-family:var(--sans);font-size:14.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--azzurro);line-height:1.3}
+.pc b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(50px, 13vw, 62px);line-height:1;margin:16px 0 12px}
+.pc b small{font-size:.4em;color:var(--velo);margin-right:.2em}
+.pc p{margin:0;font-size:16px;line-height:1.5;color:var(--velo)}
+.pc.si{border-color:rgba(245,196,81,.7);background:rgba(245,196,81,.07)}
+.pc.si h3{color:var(--ambra)}
+
+/* passi */
+.lista{list-style:none;margin:44px 0 0;padding:0;display:grid;gap:26px;counter-reset:n;max-width:34em}
+.lista li{counter-increment:n;display:grid;grid-template-columns:44px 1fr;gap:18px;font-size:clamp(20px, 5.4vw, 24px);line-height:1.35;align-items:start}
+.lista li::before{content:counter(n);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(141,184,255,.18);color:var(--azzurro);font-weight:600;font-size:18px}
+.lista li.io::before{background:rgba(245,196,81,.2);color:var(--ambra)}
+.lista small{display:block;color:var(--velo);font-size:16.5px;line-height:1.5;margin-top:4px}
+.chi{display:flex;flex-wrap:wrap;gap:8px 22px;margin:30px 0 0;font-size:14.5px;color:var(--velo)}
+.chi i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+
+.fine h2{max-width:12em}
+footer{padding:34px var(--gr) max(34px, env(safe-area-inset-bottom,0px) + 20px) var(--gl);border-top:1px solid var(--linea);font-size:13px;color:var(--velo)}
+footer p{margin:0 auto;max-width:1160px}
+footer p + p{margin-top:6px}
+
+@media (prefers-reduced-motion:no-preference){
+  .js .entra{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1)}
+  .js .entra.visto{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="eroe">
+  <div class="dentro">
+    <p class="logo">DOTTOR CUT</p>
+    <p class="sopra">Creazione contenuti per fisioterapisti e osteopati</p>
+    <h1>Faccia vedere ai pazienti quello che di solito spiega <span class="az">a voce.</span></h1>
+    <p class="t">Lei sa spiegare un dolore alla spalla. Su Instagram, a voce, pochi restano a sentirla. Con l'animazione 3D lo guardano.</p>
+    <div class="pd">
+      <figure><img src="esempio/prima.jpg" alt="Un fisioterapista che parla in camera, senza animazione" loading="lazy" decoding="async"><figcaption>Prima</figcaption></figure>
+      <figure class="dopo"><img src="esempio/dopo.jpg" alt="Lo stesso video con l'animazione 3D nella metà alta" loading="lazy" decoding="async"><figcaption>Dopo, con l'animazione</figcaption></figure>
+    </div>
+    <p class="t gratis"><b>Ne provi uno: il primo è gratis.</b></p>
+    <p class="scegli"><b>Scelga una tra queste 10 animazioni.</b>Tocchi un riquadro per guardarla, poi mi scriva in DM quale preferisce.</p>
+    <p class="gruppo">Patologie</p>
+    <div class="clip" id="sette"></div>
+    <p class="gruppo">Esercizi</p>
+    <div class="clip" id="tre"></div>
+    <p class="avviso"><b>Quello che vede è solo un estratto.</b>Ogni animazione ce l'ho in archivio e la posso mostrare come voglio. Nel suo reel segue quello che sta dicendo lei in quel momento: è l'animazione che segue il suo discorso, non lei che deve seguire l'animazione. Qui la vede senza sfondo.</p>
+    <p class="richiamo"><a href="#altre" id="vai-tutte">Nel pacchetto ce ne sono altre 46. Le guardi tutte in fondo alla pagina</a></p>
+    <p class="nota">Sono mute: nel reel la voce è la sua e i sottotitoli li metto io. La scritta DOTTOR CUT c'è solo in queste anteprime.</p>
+  </div>
+</header>
+
+<section class="sez buia" id="esempi">
+  <div class="dentro">
+    <p class="occ">Esempi</p>
+    <h2>Alcuni dei miei <span class="az">lavori</span>.</h2>
+    <p class="totale entra"><b><span class="n" data-a="944">944</span></b><span>nuovi follower in tre reel</span><span class="sotto"><span class="n" data-a="193929">193.929</span> visualizzazioni</span></p>
+    <div class="esempi" id="esempi-l"></div>
+    <p class="nota">Numeri di Instagram al 16 dicembre 2026.</p>
+    <p class="gruppo">Altri lavori</p>
+    <div class="altri" id="altri-l"></div>
+  </div>
+</section>
+
+<section class="sez" id="passi">
+  <div class="dentro">
+    <p class="occ">Come funziona</p>
+    <h2>Cosa succede dopo la <span class="az">scelta</span>.</h2>
+    <ol class="lista">
+      <li class="entra"><div>Sceglie un'animazione tra le dieci della prova.<small>Me la scrive in DM su Instagram.</small></div></li>
+      <li class="io entra"><div>Le mando tre domande sull'argomento.<small>Con un breve video in cui le spiego come rispondere.</small></div></li>
+      <li class="entra"><div>Risponde con un audio.<small>Come se parlasse a un paziente. Pause ed errori non contano.</small></div></li>
+      <li class="io entra"><div>Dal suo audio scrivo il testo del reel.<small>Glielo mando prima che lo registri.</small></div></li>
+      <li class="entra"><div>Lo registra col telefono.<small>Come registra già i suoi video.</small></div></li>
+      <li class="io entra"><div>Monto il reel.<small>L'animazione nella metà alta, lei che parla nella metà bassa, i sottotitoli.</small></div></li>
+      <li class="entra"><div>Se le piace, lo pubblica sul suo profilo.</div></li>
+    </ol>
+    <p class="chi"><span><i style="background:rgba(141,184,255,.55)"></i>Lo fa lei</span><span><i style="background:rgba(245,196,81,.7)"></i>Lo faccio io</span></p>
+  </div>
+</section>
+
+<section class="sez buia" id="gratis">
+  <div class="dentro">
+    <p class="occ">Quanto costa</p>
+    <h2>Il primo reel è <span class="az">gratis</span>.</h2>
+    <p class="t">Se le ho scritto è perché nei suoi video ho notato una buona base, a partire da come li registra. Per questo il primo reel glielo monto gratis: così vede il mio lavoro.</p>
+    <p class="t">In cambio le chiedo una cosa sola: che lo pubblichi sul suo profilo. Ovviamente se le piace.</p>
+  </div>
+</section>
+
+<section class="sez" id="prezzi">
+  <div class="dentro">
+    <p class="occ">Prezzi</p>
+    <h2>Se poi vuole <span class="az">continuare</span>.</h2>
+    <p class="t">Il reel di prova resta gratis. Questi sono i prezzi dei video successivi, se decide di farne altri.</p>
+    <div class="prezzi">
+      <div class="pc entra"><h3>1 video</h3><b>45 €</b><p>Fino a 90 secondi.</p></div>
+      <div class="pc entra"><h3>Un video a settimana</h3><b>159 €</b><p>4 video in un mese, con l'anatomia animata.</p></div>
+      <div class="pc si entra"><h3>Pack Senza Pensieri</h3><b>449 €</b><p>13 video in 2 mesi. Con l'anatomia animata e il suo studio ricostruito in 3D.</p></div>
+      <div class="pc entra"><h3>Gestione mensile</h3><b><small>da</small>549 €</b><p>3 contenuti a settimana: 2 video e un post. Fino a 2 social.</p></div>
+    </div>
+    <p class="nota">Prezzi finali, senza IVA da aggiungere. In tutti i pacchetti le modifiche al montaggio sono illimitate.</p>
+  </div>
+</section>
+
+<section class="sez buia" id="altre">
+  <div class="dentro">
+    <p class="occ">Nel pacchetto</p>
+    <h2>Tutte e <span class="az" id="quante">56</span>.</h2>
+    <p class="t">Sedici patologie e quaranta esercizi, divisi per parte del corpo. Le può guardare tutte: per la prova valgono le dieci in alto.</p>
+    <p style="margin:30px 0 0"><button class="btn2" type="button" id="apri-tutte" aria-expanded="false" aria-controls="tutte">Mostra tutte le animazioni</button></p>
+    <div id="tutte" hidden>
+    <p class="gruppo">Patologie <span id="n-pat"></span></p>
+    <div class="clip piccole" id="pat"></div>
+    <p class="gruppo">Esercizi <span id="n-ese"></span></p>
+    <div class="spec" id="zone" role="tablist" aria-label="Parte del corpo"></div>
+    <div class="clip piccole" id="ese"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sez fine">
+  <div class="dentro">
+    <h2>Quale <span class="az">sceglie?</span></h2>
+    <p class="t">Mi scriva in DM su Instagram il nome o il numero dell'animazione, nella chat dove le ho mandato questa pagina. Le rispondo io, Giulio.</p>
+  </div>
+</section>
+
+<footer>
+  <p>Dottor Cut · Giulio Giovannotti, video editor</p>
+  <p>Modelli anatomici: BodyParts3D © DBCLS (CC BY 4.0), Z-Anatomy, MakeHuman.</p>
+</footer>
+
+<script>
+document.documentElement.classList.add("js");
+/* Tutte le patologie del pacchetto: [id del file, titolo, secondi]. Le prime sette sono quelle della prova. */
+var PAT = [
+  ["fisp-lombalgia","Mal di schiena",21],
+  ["fisp-sciatica","Sciatica",19],
+  ["fisp-cervicalgia","Cervicale",21],
+  ["fisp-cuffia-spalla","Cuffia dei rotatori",20],
+  ["fisp-tunnel-carpale","Tunnel carpale",18],
+  ["fisp-caviglia","Distorsione alla caviglia",11],
+  ["fisp-come-dormi","Come dormi e la schiena",21],
+  ["fisp-fascite","Fascite plantare",16],
+  ["fisp-epicondilite","Gomito del tennista",16],
+  ["fisp-caldo-freddo","Caldo o freddo sul dolore",21],
+  ["fisp-ernia-cervicale","Ernia cervicale",19],
+  ["fisp-bandelletta","Ginocchio del corridore",17],
+  ["fisp-achille","Tendine d'Achille",16],
+  ["orto-menisco","Menisco",21],
+  ["orto-scoliosi","Scoliosi",21],
+  ["orto-dito-scatto","Dito a scatto",21]
+];
+var N_PROVA = 7;
+/* I tre esercizi della prova */
+var TRE = [
+  ["fise-rotazione-est","Spalla: rotazione esterna con elastico",11],
+  ["fise-gatto-cammello","Schiena: gatto-cammello",12],
+  ["fise-mini-squat","Ginocchio: mini squat",12]
+];
+/* I tre reel di esempio. numeri esatti dati da giulio il 16 dic 2026 */
+var ESEMPI = [
+  { id:"spalla", titolo:"Cuffia dei rotatori", sec:46, views:79129, foll:644, link:"https://www.instagram.com/studiofisioterapico_trotta/reel/DgnNfOxgPYy/", extra:[[1100,"salvataggi"],[244,"invii"]] },
+  { id:"ciclo", titolo:"Mal di schiena durante il ciclo", sec:59, views:100700, foll:166, link:"https://www.instagram.com/studiofisioterapico_trotta/reels/", extra:[[625,"salvataggi"],[700,"invii"]] },
+  { id:"fascite", titolo:"Fascite plantare", sec:69, views:14100, foll:134, link:"https://www.instagram.com/studiofisioterapico_trotta/reel/DgX1SNRgSyN/", extra:[[233,"salvataggi"],[61,"invii"]] }
+];
+/* I 40 esercizi per parte del corpo: [nome della parte, [clip...]] */
+var ZONE = [
+  ["Spalla", [
+    ["fise-pendolo","Pendolo di Codman",12], ["fise-rotazione-est","Rotazione esterna con elastico",11], ["fise-rotazione-int","Rotazione interna con elastico",11],
+    ["fise-rematore","Rematore con elastico",11], ["fise-scaption","Alzate nel piano della scapola",12], ["fise-abduzione","Braccia che si aprono di lato",12],
+    ["fise-braccio-incrociato","Allungamento a braccio incrociato",10], ["fise-scivola-tavolo","Mano che scivola sul tavolo",10], ["fise-scapole","Scapole strette",11],
+    ["fise-push-muro","Flessioni al muro",12]
+  ]],
+  ["Collo", [
+    ["fise-mento","Retrazione del mento",12], ["fise-trapezio","Allungamento del trapezio",12], ["fise-rotazione-collo","Rotazione del collo",12]
+  ]],
+  ["Schiena", [
+    ["fise-gatto-cammello","Gatto-cammello",12], ["fise-bird-dog","Bird dog",14], ["fise-ginocchia-petto","Ginocchia al petto",10],
+    ["fise-mckenzie","Estensione McKenzie",10], ["fise-bacino","Basculamento del bacino",12], ["fise-rotazione-ginocchia","Ginocchia che ruotano",12],
+    ["fise-plank","Plank sugli avambracci",12], ["fise-dead-bug","Dead bug",14]
+  ]],
+  ["Anca", [
+    ["fise-ponte","Ponte gluteo",9], ["fise-ponte-una","Ponte su una gamba",10], ["fise-conchiglia","Conchiglia",12],
+    ["fise-abduzione-anca","Gamba che sale di lato",12], ["fise-flessori-anca","Allungamento dei flessori dell'anca",12], ["fise-piriforme","Allungamento del piriforme",12]
+  ]],
+  ["Ginocchio", [
+    ["fise-quad-set","Contrazione del quadricipite",12], ["fise-gamba-tesa","Alzata a gamba tesa",13], ["fise-estensione-ginocchio","Estensione del ginocchio da seduto",12],
+    ["fise-tallone","Tallone che scivola",13], ["fise-sedia","Alzarsi dalla sedia",11], ["fise-mini-squat","Mini squat",12],
+    ["fise-step-up","Salita sul gradino",13], ["fise-affondo","Affondo",13], ["fise-ischiocrurali","Allungamento dietro la coscia",10],
+    ["fise-quadricipite","Allungamento del quadricipite",12]
+  ]],
+  ["Caviglia", [
+    ["fise-polpacci","Sulle punte",11], ["fise-polpaccio-muro","Polpaccio al muro",10], ["fise-equilibrio","Equilibrio su una gamba",12]
+  ]]
+];
+
+function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+var inGiro = null, telInGiro = null;
+function ferma(){ if (inGiro){ inGiro.v.pause(); inGiro.fig.classList.remove("gira"); inGiro = null; } }
+function fermaTel(){ if (telInGiro && !telInGiro.paused) telInGiro.pause(); }
+
+function scheda(c, n){
+  var fig = el("figure", "c");
+  var q = el("button", "q"); q.type = "button"; q.setAttribute("aria-label", "Guarda l'animazione: " + c[1]);
+  var img = el("img"); img.src = "poster/" + c[0] + ".jpg"; img.alt = ""; img.loading = "lazy"; img.decoding = "async";
+  q.appendChild(img);
+  if (n) q.appendChild(el("span", "num", n));
+  q.appendChild(el("span", "dur", c[2] + " s"));
+  q.appendChild(el("span", "play"));
+  var v = null;
+  q.addEventListener("click", function(){
+    if (inGiro && inGiro.fig === fig){ ferma(); return; }
+    ferma(); fermaTel();
+    if (!v){
+      v = el("video"); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("muted", "");
+      v.preload = "auto"; v.poster = img.src; v.src = "video/" + c[0] + ".mp4";
+      q.insertBefore(v, img.nextSibling);
+      v.addEventListener("playing", function(){ img.style.visibility = "hidden"; });
+    }
+    fig.classList.add("gira"); inGiro = { v:v, fig:fig };
+    var p = v.play(); if (p && p.catch) p.catch(function(){});
+  });
+  fig.appendChild(q); fig.appendChild(el("figcaption", "", c[1]));
+  return fig;
+}
+
+/* le dieci della prova: si guardano, la scelta si scrive in DM (il numero aiuta a dirla) */
+var sette = document.getElementById("sette"), tre = document.getElementById("tre");
+PAT.slice(0, N_PROVA).forEach(function(c, i){ sette.appendChild(scheda(c, i + 1)); });
+TRE.forEach(function(c, i){ tre.appendChild(scheda(c, N_PROVA + i + 1)); });
+
+/* il pacchetto: tutte le patologie (anche quelle in alto) e gli esercizi per parte del corpo */
+var pat = document.getElementById("pat"), ese = document.getElementById("ese"), zone = document.getElementById("zone");
+var nEse = 0;
+PAT.forEach(function(c){ pat.appendChild(scheda(c)); });
+ZONE.forEach(function(z){ nEse += z[1].length; });
+document.getElementById("quante").textContent = PAT.length + nEse;
+document.getElementById("n-pat").textContent = PAT.length;
+document.getElementById("n-ese").textContent = nEse;
+function zona(i){
+  if (inGiro && ese.contains(inGiro.fig)) ferma();
+  Array.prototype.forEach.call(zone.children, function(b, k){ b.setAttribute("aria-selected", k === i); });
+  ese.textContent = "";
+  ZONE[i][1].forEach(function(c){ ese.appendChild(scheda(c)); });
+}
+ZONE.forEach(function(z, i){
+  var b = el("button", "", z[0]); b.type = "button"; b.setAttribute("role", "tab");
+  b.appendChild(el("i", "", z[1].length));
+  b.addEventListener("click", function(){ zona(i); });
+  zone.appendChild(b);
+});
+zona(0);
+var apri = document.getElementById("apri-tutte"), tutte = document.getElementById("tutte");
+function apriTutte(){ tutte.hidden = false; apri.setAttribute("aria-expanded", "true"); apri.parentNode.hidden = true; }
+apri.addEventListener("click", apriTutte);
+document.getElementById("vai-tutte").addEventListener("click", apriTutte);
+
+/* i contatori: partono da zero quando entrano nello schermo */
+var fermo = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function scrivi(n, x){ n.textContent = String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+function conta(n){
+  var a = parseFloat(n.dataset.a), t0 = null, dur = 1500;
+  if (fermo || !window.requestAnimationFrame){ scrivi(n, a); return; }
+  function passo(t){
+    if (t0 === null) t0 = t;
+    var k = Math.min(1, (t - t0) / dur); k = 1 - Math.pow(1 - k, 3);
+    scrivi(n, a * k);
+    if (k < 1) requestAnimationFrame(passo);
+  }
+  requestAnimationFrame(passo);
+}
+function numero(a, dec){ var n = el("span", "n"); n.dataset.a = a; n.dataset.dec = dec || 0; scrivi(n, a); return n; }
+
+/* i tre reel di esempio: partono al tocco, con l'audio; accanto la copertina presa dal profilo */
+var esempiL = document.getElementById("esempi-l"), telefoni = [];
+function telefono(file, titolo, sec){
+  var tel = el("div", "tel"), poster = "esempio/" + file + ".jpg";
+  var img = el("img"); img.src = poster; img.alt = ""; img.loading = "lazy"; img.decoding = "async"; tel.appendChild(img);
+  var via = el("button", "via"); via.type = "button"; via.setAttribute("aria-label", "Guarda il reel: " + titolo + ", con l'audio");
+  via.appendChild(el("span", "play")); via.appendChild(el("span", "audio", "Con l'audio · " + sec + " s"));
+  via.addEventListener("click", function(){
+    ferma(); fermaTel();
+    var v = el("video"); v.playsInline = true; v.setAttribute("playsinline", ""); v.controls = true; v.preload = "auto";
+    v.poster = poster; v.src = "esempio/" + file + ".mp4";
+    v.addEventListener("play", function(){ ferma(); if (telInGiro && telInGiro !== v) telInGiro.pause(); telInGiro = v; });
+    via.remove(); tel.appendChild(v);
+    var p = v.play(); if (p && p.catch) p.catch(function(){});
+  });
+  tel.appendChild(via); telefoni.push(tel);
+  return tel;
+}
+ESEMPI.forEach(function(e, i){
+  var art = el("article", "es entra");
+  var h = el("h3"); h.appendChild(el("small", "", "0" + (i + 1))); h.appendChild(document.createTextNode(e.titolo)); art.appendChild(h);
+  var r = el("div", "es-r");
+  var tel = telefono("trotta-" + e.id, e.titolo, e.sec);
+  r.appendChild(tel);
+  var cop = el("figure", "cop"), ci = el("img"); ci.src = "esempio/copertina-" + e.id + ".jpg"; ci.loading = "lazy"; ci.decoding = "async";
+  ci.alt = "La copertina del reel sul profilo Instagram, con il numero di visualizzazioni";
+  cop.appendChild(ci); cop.appendChild(el("figcaption", "", "Com'è sul suo profilo")); r.appendChild(cop);
+  art.appendChild(r);
+  var c = el("p", "conta"), b = el("b"); b.appendChild(numero(e.foll));
+  c.appendChild(b); c.appendChild(el("span", "", "nuovi follower")); art.appendChild(c);
+  var vv = el("p", "viste"), vb = el("b"); vb.appendChild(numero(e.views)); vv.appendChild(vb); vv.appendChild(document.createTextNode("visualizzazioni")); art.appendChild(vv);
+  if (e.extra.length){
+    var ul = el("ul", "mini");
+    e.extra.forEach(function(x){ var li = el("li"), bb = el("b"); bb.appendChild(numero(x[0], 0)); if (x[2]) bb.appendChild(document.createTextNode(x[2])); li.appendChild(bb); li.appendChild(document.createTextNode(x[1])); ul.appendChild(li); });
+    art.appendChild(ul);
+  }
+  var a = el("a", "link", "Lo guardi su Instagram"); a.href = e.link; a.target = "_blank"; a.rel = "noopener"; art.appendChild(a);
+  esempiL.appendChild(art);
+});
+/* altri lavori, senza numeri: [file, titolo, per chi, secondi] (scelti da giulio il 16 dic) */
+var ALTRI = [
+  ["serrao","Protesi d'anca mini invasiva","Per un ortopedico",56],
+  ["frison","Dolore femoro-rotuleo","Per un fisioterapista",27]
+];
+var altriL = document.getElementById("altri-l");
+ALTRI.forEach(function(x){
+  var f = el("figure", "entra"); f.appendChild(telefono(x[0], x[1], x[3]));
+  var c = el("figcaption", "", x[1]); c.appendChild(el("small", "", x[2])); f.appendChild(c); altriL.appendChild(f);
+});
+
+if ("IntersectionObserver" in window){
+  var ent = new IntersectionObserver(function(voci){
+    voci.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("visto"); ent.unobserve(e.target); } });
+  }, { threshold:.12 });
+  document.querySelectorAll(".entra").forEach(function(n){ ent.observe(n); });
+  var cnt = new IntersectionObserver(function(voci){
+    voci.forEach(function(e){ if (e.isIntersecting){ conta(e.target); cnt.unobserve(e.target); } });
+  }, { threshold:.6 });
+  document.querySelectorAll(".n").forEach(function(n){ cnt.observe(n); });
+  var fuori = new IntersectionObserver(function(voci){ voci.forEach(function(e){ if (!e.isIntersecting && inGiro && e.target.contains(inGiro.fig)) ferma(); }); }, { threshold:0 });
+  [sette, tre, pat, ese].forEach(function(g){ fuori.observe(g); });
+  var fuoriTel = new IntersectionObserver(function(voci){ voci.forEach(function(e){ if (!e.isIntersecting){ var v = e.target.querySelector("video"); if (v && !v.paused) v.pause(); } }); }, { threshold:0 });
+  telefoni.forEach(function(t){ fuoriTel.observe(t); });
+} else {
+  document.querySelectorAll(".entra").forEach(function(n){ n.classList.add("visto"); });
+}
+</script>
+</body>
+</html>
