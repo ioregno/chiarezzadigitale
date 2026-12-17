@@ -13,6 +13,7 @@
 :root{color-scheme:dark;--notte:#14173D;--crema:#F3EFE6;--velo:rgba(243,239,230,.7);--ambra:#F5C451;--azzurro:#8DB8FF;--linea:rgba(243,239,230,.15);
 --serif:"Instrument Serif",Georgia,serif;--sans:"Hanken Grotesk","Helvetica Neue","Segoe UI",sans-serif}
 *,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0;background:var(--notte);color:var(--crema);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
 main{max-width:1040px;margin:0 auto;padding:48px 20px 80px}
 .logo{font-weight:600;letter-spacing:.22em;font-size:13px;text-decoration:none;color:var(--crema)}
@@ -48,6 +49,14 @@ h2{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;margi
 .altre+.griglia{margin-top:16px}
 .archivio{margin-top:24px}
 .archivio a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--crema);color:var(--crema);font-weight:600;font-size:15px;text-decoration:none}
+.tessere{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+@media (min-width:720px){.tessere{grid-template-columns:repeat(3,1fr)}}
+.tess{border:1px solid var(--linea);border-radius:16px;padding:10px;display:grid;gap:8px}
+.tess .ft{position:relative;border-radius:10px;overflow:hidden}
+.tess img{display:block;width:100%;height:auto;aspect-ratio:9/8;object-fit:cover;filter:brightness(.7)}
+.tess .lucchetto{display:flex}
+.tess span{font-size:15px;font-weight:600;color:var(--velo)}
+.blocco2{font-size:14px;color:var(--velo);margin:14px 0 0}
 </style>
 </head>
 <body>
@@ -57,8 +66,7 @@ h2{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;margi
   <p class="t" id="intro">È tua: puoi metterla nel tuo prossimo reel.</p>
 
   <div class="griglia" id="mia"></div>
-  <p class="altre" id="tit-altre" hidden>Altre animazioni dell'archivio</p>
-  <div class="griglia" id="tutte">
+  <div class="griglia" id="tutte" hidden>
     <div data-a="sciatica" class="scheda">
       <div class="foto"><img src="sciatica.jpg" alt="Animazione 3D della sciatica" width="540" height="480"><span class="lucchetto" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></div>
       <div><span class="chi">Fisioterapista · Osteopata</span><h2>Sciatica</h2>
@@ -81,7 +89,20 @@ h2{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;margi
     </div>
   </div>
 
-  <p class="archivio" id="arch" hidden><a href="../#archivio">Guarda l'archivio completo</a></p>
+  <div id="fisio-altre" hidden>
+  <p class="altre">Altre animazioni per fisioterapisti</p>
+  <div class="tessere">
+    <div class="tess"><div class="ft"><img src="ch-lombalgia.jpg" alt="" width="360" height="320" loading="lazy"><span class="lucchetto" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></div><span>Mal di schiena</span></div>
+    <div class="tess"><div class="ft"><img src="ch-cervicalgia.jpg" alt="" width="360" height="320" loading="lazy"><span class="lucchetto" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></div><span>Cervicale</span></div>
+    <div class="tess"><div class="ft"><img src="ch-cuffia-spalla.jpg" alt="" width="360" height="320" loading="lazy"><span class="lucchetto" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></div><span>Cuffia dei rotatori</span></div>
+    <div class="tess"><div class="ft"><img src="ch-tunnel-carpale.jpg" alt="" width="360" height="320" loading="lazy"><span class="lucchetto" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></div><span>Tunnel carpale</span></div>
+    <div class="tess"><div class="ft"><img src="ch-caviglia.jpg" alt="" width="360" height="320" loading="lazy"><span class="lucchetto" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></div><span>Distorsione di caviglia</span></div>
+    <div class="tess"><div class="ft"><img src="ch-fascite.jpg" alt="" width="360" height="320" loading="lazy"><span class="lucchetto" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></div><span>Fascite plantare</span></div>
+  </div>
+  <p class="blocco2">Sono nell'archivio, insieme a 40 esercizi.</p>
+  </div>
+
+  <p class="archivio" id="arch" hidden><a href="../../archivio-animazioni-3d/">Guarda l'archivio completo</a></p>
 
   <div class="come">
     <h3>Come usarla</h3>
@@ -96,17 +117,16 @@ h2{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;margi
 (function(){
   var mappa={fisioterapista:"sciatica",osteopata:"sciatica",dentista:"carie",dermatologo:"acne",oculista:"presbiopia"};
   var s=(new URLSearchParams(location.search).get("s")||"").trim().toLowerCase();
-  var a=mappa[s], schede=document.querySelectorAll(".scheda"), intro=document.getElementById("intro");
-  var h1=document.querySelector("h1");
-  schede.forEach(function(el){
-    if(el.dataset.a===a){ el.classList.add("mia"); document.getElementById("mia").appendChild(el); }
-    else el.classList.add("chiusa");
+  var a=mappa[s], mia=document.getElementById("mia");
+  document.querySelectorAll("#tutte .scheda").forEach(function(el){
+    if(el.dataset.a===a){ el.classList.add("mia"); mia.appendChild(el); }
   });
-  document.getElementById("tit-altre").hidden=false; document.getElementById("arch").hidden=false;
+  document.getElementById("arch").hidden=false;
+  if(a==="sciatica") document.getElementById("fisio-altre").hidden=false;
   if(!a){
-    h1.innerHTML="La tua animazione la preparo <em>io.</em>";
-    intro.innerHTML='Per il tuo lavoro te la mando a mano: <a href="https://ig.me/m/dottorcut">scrivimi su Instagram</a> e dimmi di cosa ti occupi.';
-    document.getElementById("mia").remove();
+    document.querySelector("h1").innerHTML="La tua animazione la preparo <em>io.</em>";
+    document.getElementById("intro").innerHTML='Per il tuo lavoro te la mando a mano: <a href="https://ig.me/m/dottorcut">scrivimi su Instagram</a> e dimmi di cosa ti occupi.';
+    mia.remove();
   }
 })();
 </script>
