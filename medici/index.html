@@ -403,16 +403,7 @@ a.pc:hover{transform:translateY(-3px);border-color:rgba(245,196,81,.6)}
           <label for="mail-prova">La tua mail</label>
           <input id="mail-prova" name="email" type="email" autocomplete="email" inputmode="email" placeholder="nome@studio.it" required>
           <label for="prof-prova" style="margin-top:8px">La tua professione</label>
-          <select id="prof-prova" name="professione" required>
-            <option value="">Scegli</option>
-            <option>Fisioterapista</option>
-            <option>Osteopata</option>
-            <option>Dentista</option>
-            <option>Dermatologo</option>
-            <option>Oculista</option>
-            <option>Ortopedico</option>
-            <option>Altro</option>
-          </select>
+          <input id="prof-prova" name="professione" type="text" autocomplete="organization-title" placeholder="Per esempio: fisioterapista" required>
           <button type="submit" style="margin-top:8px">Mandami l'animazione</button>
           <p class="esito" id="esito-prova" role="status" hidden></p>
           <p class="nota">La uso solo per mandarti l'animazione e la guida. [Informativa privacy da collegare]</p>
@@ -528,7 +519,7 @@ a.pc:hover{transform:translateY(-3px);border-color:rgba(245,196,81,.6)}
     es.hidden = false;
     if (!c.checkValidity()) { es.textContent = "Controlla la mail: manca qualcosa."; c.focus(); return; }
     var pr = document.getElementById("prof-prova");
-    if (!pr.value) { es.textContent = "Scegli la tua professione, così ti mando l'animazione giusta."; pr.focus(); return; }
+    if (!pr.value.trim()) { es.textContent = "Scrivi la tua professione, così ti mando l'animazione giusta."; pr.focus(); return; }
     es.textContent = "Bozza: il modulo non è ancora collegato, la mail non è stata salvata.";
   });
 
