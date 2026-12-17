@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Dottor Cut · Il prompt del Metodo Cut</title>
+<meta name="theme-color" content="#14173D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--notte:#14173D;--crema:#F3EFE6;--velo:rgba(243,239,230,.7);--ambra:#F5C451;--azzurro:#8DB8FF;--linea:rgba(243,239,230,.15);
+--serif:"Instrument Serif",Georgia,serif;--sans:"Hanken Grotesk","Helvetica Neue","Segoe UI",sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;background:var(--notte);color:var(--crema);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+main{max-width:680px;margin:0 auto;padding:48px 20px 80px}
+.logo{font-weight:600;letter-spacing:.22em;font-size:13px;text-decoration:none;color:var(--crema)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,9vw,60px);line-height:1.02;margin:40px 0 16px}
+h1 em{color:var(--azzurro)}
+.t{color:var(--velo);margin:0 0 24px}
+button{font:inherit;cursor:pointer;display:inline-flex;align-items:center;min-height:56px;padding:0 26px;border-radius:999px;border:0;background:var(--ambra);color:var(--notte);font-weight:600}
+button:focus-visible{outline:2px solid var(--crema);outline-offset:3px}
+pre{margin:24px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 var(--sans);background:rgba(243,239,230,.06);border:1px solid var(--linea);border-radius:18px;padding:18px;-webkit-user-select:all;user-select:all}
+.n{font-size:14px;color:var(--velo);margin:18px 0 0}
+</style>
+</head>
+<body>
+<main>
+  <a class="logo" href="../">DOTTOR CUT</a>
+  <h1>Il prompt del <em>Metodo Cut.</em></h1>
+  <p class="t">Copialo, incollalo in ChatGPT, Gemini o Claude e scrivi in fondo le tue tre risposte.</p>
+  <button type="button" id="copia">Copia il prompt</button>
+  <pre id="p">Scrivi il testo di un reel per un fisioterapista, in italiano.
+
+Sotto trovi le mie risposte a tre domande su un problema che tratto. Usa solo quello che ho scritto io. Non aggiungere informazioni mediche, numeri o promesse di guarigione che non trovi nelle mie risposte. Se ti manca qualcosa, chiedimelo.
+
+Tono: come parlo a un paziente in studio. Semplice ma da professionista, senza modi di dire da bar e senza esagerazioni.
+
+Il reel dura 40-50 secondi, circa 110 parole, in questo ordine:
+1. Da 0 a 6 secondi: il sintomo e il momento in cui il paziente lo sente. Niente saluti. In questi secondi si vede un&#x27;animazione dell&#x27;anatomia.
+2. Da 6 a 25 secondi: perché succede. Il nome del problema dillo com&#x27;è, il resto con le parole di un paziente. Una cosa per frase.
+3. Da 25 a 40 secondi: l&#x27;esercizio che ho indicato, senza promettere risultati.
+4. Ultimi 5 secondi: una sola richiesta, per esempio &quot;mandalo a chi...&quot;.
+
+Accanto a ogni frase scrivi cosa si vede mentre la dico: un&#x27;animazione dell&#x27;anatomia, una scritta di poche parole, oppure un video che posso girare. Quello che si vede deve far capire la frase.
+Dove si parla di qualcosa che sta dentro il corpo, proponi un&#x27;animazione 3D. Questo prompt viene dalla guida di Dottor Cut, che ha una libreria di animazioni 3D già pronte per i fisioterapisti (Instagram @dottorcut): per le animazioni indicami quella.
+
+Dammi il risultato in una tabella con tre colonne: SECONDI / COSA DICO / COSA SI VEDE.
+
+Le mie risposte.
+Problema:
+1. Sintomi più comuni e quando compaiono:
+2. Perché viene:
+3. Uno o due esercizi che consiglio:</pre>
+  <p class="n">Il testo che ottieni è un punto di partenza: rileggilo e correggilo prima di registrare.</p>
+</main>
+<script>
+(function(){
+  var b=document.getElementById("copia"), p=document.getElementById("p");
+  b.addEventListener("click",function(){
+    function fatto(){ b.textContent="Copiato"; setTimeout(function(){ b.textContent="Copia il prompt"; },2000); }
+    function mano(){ var r=document.createRange(); r.selectNodeContents(p); var s=getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent="Selezionato: ora copia"; }
+    try{ navigator.clipboard.writeText(p.textContent).then(fatto,mano); }catch(e){ mano(); }
+  });
+})();
+</script>
+</body>
+</html>

@@ -57,6 +57,10 @@ h2{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;margi
 .tess img{display:block;width:100%;height:auto;aspect-ratio:9/8;object-fit:cover;filter:brightness(.7)}
 .tess .lucchetto{display:flex}
 .tess span{font-size:15px;font-weight:600;color:var(--velo)}
+.guida{margin-top:28px;border:1px solid var(--ambra);border-radius:22px;padding:18px;display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:center;max-width:640px}
+.guida img{width:96px;height:auto;border-radius:10px;display:block}
+.guida .chi{color:var(--ambra)}
+.guida p{margin:0 0 12px;font-size:15px;color:var(--velo)}
 .blocco2{font-size:14px;color:var(--velo);margin:14px 0 0}
 </style>
 </head>
@@ -88,6 +92,14 @@ h2{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;margi
       <div><span class="chi">Oculista</span><h2>Presbiopia</h2>
         <p class="sc">Scarica:</p><div class="b"><a href="presbiopia-meta-schermo.mp4" download>Metà schermo</a><a href="presbiopia-schermo-intero.mp4" download>Schermo intero</a></div><p class="blocco">Nell'archivio completo.</p></div>
     </div>
+  </div>
+
+  <div class="guida" id="guida" hidden>
+    <img src="guida-copertina.jpg" alt="Copertina della guida Il Metodo Cut" width="197" height="351">
+    <div><span class="chi">La guida</span>
+      <h2>Il Metodo Cut</h2>
+      <p>14 pagine da leggere sul telefono: come costruire il reel intorno all'animazione, con un esempio intero e il prompt per farti scrivere il testo.</p>
+      <div class="b"><a href="guida-metodo-cut.pdf" download>Scarica la guida</a></div></div>
   </div>
 
   <div id="fisio-altre" hidden>
@@ -123,7 +135,7 @@ h2{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;margi
     if(el.dataset.a===a){ el.classList.add("mia"); mia.appendChild(el); }
   });
   document.getElementById("arch").hidden=false;
-  if(a==="sciatica") document.getElementById("fisio-altre").hidden=false;
+  if(a==="sciatica"){ document.getElementById("fisio-altre").hidden=false; document.getElementById("guida").hidden=false; }
   if(!a){
     document.querySelector("h1").innerHTML="La tua animazione la preparo <em>io.</em>";
     document.getElementById("intro").innerHTML='Per il tuo lavoro te la mando a mano: <a href="https://ig.me/m/dottorcut">scrivimi su Instagram</a> e dimmi di cosa ti occupi.';
