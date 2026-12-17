@@ -275,6 +275,8 @@ a.pc:hover{transform:translateY(-3px);border-color:rgba(245,196,81,.6)}
 .prova input,.prova select{min-height:56px;padding:0 18px;border-radius:14px;border:1.5px solid rgba(20,23,61,.35);background:#fff;color:var(--notte);font:500 17px/1 var(--sans);width:100%}
 .prova input:focus-visible,.prova select:focus-visible{outline:2px solid #3a4aa8;outline-offset:2px}
 .prova button{min-height:56px;border:0;border-radius:999px;background:var(--notte);color:var(--crema);font:600 17px/1 var(--sans);cursor:pointer}
+.altro-campo{display:grid;gap:10px;margin-top:8px}
+.altro-campo[hidden]{display:none}
 .prova .nota{color:rgba(20,23,61,.65)}
 .prova .esito{margin:6px 0 0;font-size:15px;font-weight:600;color:#3a4aa8}
 .prova .tel{width:min(60vw, 250px);margin:0 auto;aspect-ratio:9/8;border-radius:22px;border-width:5px}
@@ -403,7 +405,20 @@ a.pc:hover{transform:translateY(-3px);border-color:rgba(245,196,81,.6)}
           <label for="mail-prova">La tua mail</label>
           <input id="mail-prova" name="email" type="email" autocomplete="email" inputmode="email" placeholder="nome@studio.it" required>
           <label for="prof-prova" style="margin-top:8px">La tua professione</label>
-          <input id="prof-prova" name="professione" type="text" autocomplete="organization-title" placeholder="Per esempio: fisioterapista" required>
+          <select id="prof-prova" name="professione" required>
+            <option value="">Scegli</option>
+            <option>Fisioterapista</option>
+            <option>Osteopata</option>
+            <option>Dentista</option>
+            <option>Dermatologo</option>
+            <option>Oculista</option>
+            <option>Ortopedico</option>
+            <option value="altro">Altro</option>
+          </select>
+          <div id="altro-prova" class="altro-campo" hidden>
+            <label for="altro-testo">Scrivi la tua professione</label>
+            <input id="altro-testo" name="professione_altro" type="text" autocomplete="organization-title" placeholder="Per esempio: podologo">
+          </div>
           <button type="submit" style="margin-top:8px">Mandami l'animazione</button>
           <p class="esito" id="esito-prova" role="status" hidden></p>
           <p class="nota">La uso solo per mandarti l'animazione e la guida. [Informativa privacy da collegare]</p>
@@ -513,13 +528,17 @@ a.pc:hover{transform:translateY(-3px);border-color:rgba(245,196,81,.6)}
 
   /* modulo animazione di prova: in bozza non spedisce niente, va collegato al modulo vero */
   var mp = document.getElementById("modulo-prova");
+  var selP = document.getElementById("prof-prova");
+  if (selP) selP.addEventListener("change", function(){ document.getElementById("altro-prova").hidden = selP.value !== "altro"; });
   if (mp) mp.addEventListener("submit", function(e){
     e.preventDefault();
     var c = document.getElementById("mail-prova"), es = document.getElementById("esito-prova");
     es.hidden = false;
     if (!c.checkValidity()) { es.textContent = "Controlla la mail: manca qualcosa."; c.focus(); return; }
     var pr = document.getElementById("prof-prova");
-    if (!pr.value.trim()) { es.textContent = "Scrivi la tua professione, così ti mando l'animazione giusta."; pr.focus(); return; }
+    if (!pr.value) { es.textContent = "Scegli la tua professione, così ti mando l'animazione giusta."; pr.focus(); return; }
+    var al = document.getElementById("altro-testo");
+    if (pr.value === "altro" && !al.value.trim()) { es.textContent = "Scrivi la tua professione."; al.focus(); return; }
     es.textContent = "Bozza: il modulo non è ancora collegato, la mail non è stata salvata.";
   });
 
