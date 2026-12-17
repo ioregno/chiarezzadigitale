@@ -43,7 +43,7 @@ a{color:inherit}
 h1,h2,.h{margin:0;font-family:var(--serif);font-weight:400;letter-spacing:-.015em;text-wrap:balance}
 h2{font-size:clamp(40px, 10vw, 76px);line-height:1}
 .occ{display:flex;align-items:center;gap:16px;font-size:clamp(16px, 4.4vw, 21px);font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--azzurro);margin:0 0 34px;counter-increment:sez}
-.occ::before{content:counter(sez, decimal-leading-zero);font-family:var(--serif);font-weight:400;letter-spacing:0;font-size:clamp(44px, 12vw, 72px);line-height:1;color:var(--crema)}
+.occ:not([style])::before{content:counter(sez, decimal-leading-zero);font-family:var(--serif);font-weight:400;letter-spacing:0;font-size:clamp(44px, 12vw, 72px);line-height:1;color:var(--crema)}
 .occ::after{content:"";flex:1;height:1px;background:var(--linea);min-width:24px}
 body{counter-reset:sez}
 .t{font-size:clamp(17.5px, 1.6vw, 20px);line-height:1.65;color:rgba(243,239,230,.84);max-width:32em;margin:36px 0 0;text-wrap:pretty}
@@ -264,6 +264,31 @@ a.pc:hover{transform:translateY(-3px);border-color:rgba(245,196,81,.6)}
   .caso{grid-template-columns:1fr;align-items:start}
   .giro{grid-template-columns:repeat(4, minmax(0,1fr))}
 }
+
+/* animazione di prova: lascia la mail e scaricala */
+.prova .scatola{border-radius:28px;background:var(--crema);color:var(--notte);padding:clamp(26px, 5vw, 56px);display:grid;gap:36px;align-items:center}
+.prova .occ{color:#3a4aa8}.prova .occ::before{color:var(--notte)}.prova .occ::after{background:rgba(20,23,61,.2)}
+.prova h2{font-size:clamp(36px, 8.6vw, 60px)}
+.prova .t{color:rgba(20,23,61,.82);margin-top:22px}
+.prova form{display:grid;gap:10px;margin-top:28px;max-width:440px}
+.prova label{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(20,23,61,.7)}
+.prova input{min-height:56px;padding:0 18px;border-radius:14px;border:1.5px solid rgba(20,23,61,.35);background:#fff;color:var(--notte);font:500 17px/1 var(--sans);width:100%}
+.prova input:focus-visible{outline:2px solid #3a4aa8;outline-offset:2px}
+.prova button{min-height:56px;border:0;border-radius:999px;background:var(--notte);color:var(--crema);font:600 17px/1 var(--sans);cursor:pointer}
+.prova .nota{color:rgba(20,23,61,.65)}
+.prova .esito{margin:6px 0 0;font-size:15px;font-weight:600;color:#3a4aa8}
+.prova .tel{width:min(60vw, 250px);margin:0 auto;aspect-ratio:9/8;border-radius:22px;border-width:5px}
+@media (min-width:900px){.prova .scatola{grid-template-columns:1.2fr .8fr}.prova .tel{width:100%;max-width:340px}}
+
+/* archivio */
+.archivio{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:36px}
+.archivio figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--linea);background:#101336}
+.archivio img{width:100%;height:auto;aspect-ratio:9/8;object-fit:cover}
+.archivio figcaption{display:grid;gap:2px;padding:10px 12px 12px;font-size:15px;line-height:1.25}
+.archivio figcaption b{font-weight:600}
+.archivio figcaption span{font-size:12.5px;color:var(--velo)}
+.altra a{color:var(--crema)}
+@media (min-width:900px){.archivio{grid-template-columns:repeat(4, 1fr);gap:16px}}
 </style>
 </head>
 <body>
@@ -280,7 +305,7 @@ a.pc:hover{transform:translateY(-3px);border-color:rgba(245,196,81,.6)}
       <p class="riga sale" style="--d:550">Con il Metodo Cut il tuo video parte dal problema del paziente e, mentre parli, un'animazione 3D mostra quello che stai spiegando.</p>
       <div class="chiama sale" style="--d:700">
         <a class="btn" href="#casi">Guarda i casi studio</a>
-        <p class="numero"><b>944 nuovi follower</b> per uno studio di fisioterapia.</p>
+        <p class="numero"><b>944 nuovi follower</b> per uno studio di fisioterapia. · <a href="#prova">Prova un'animazione gratis</a></p>
       </div>
     </div>
     <div class="video sale" style="--d:500"><div class="tel"><video muted playsinline loop preload="none" poster="esempi/video/trotta-ciclo.jpg" width="540" height="960" aria-label="Un reel fatto con il Metodo Cut: sopra l'animazione 3D, sotto il fisioterapista che parla" data-src="esempi/video/trotta-ciclo.mp4"></video></div>
@@ -366,6 +391,27 @@ a.pc:hover{transform:translateY(-3px);border-color:rgba(245,196,81,.6)}
   </div>
 </section>
 
+<!-- PROVA: lascia la mail, scarica un'animazione -->
+<section class="sez prova" id="prova">
+  <div class="dentro">
+    <div class="scatola entra">
+      <div>
+        <span class="occ" style="counter-increment:none">Provalo gratis</span>
+        <h2>Scarica un'animazione 3D e montala su un tuo video.</h2>
+        <p class="t">Lasciami la mail: ti mando un'animazione pronta e una guida breve per farci il tuo primo reel con il Metodo Cut.</p>
+        <form id="modulo-prova" novalidate>
+          <label for="mail-prova">La tua mail</label>
+          <input id="mail-prova" name="email" type="email" autocomplete="email" inputmode="email" placeholder="nome@studio.it" required>
+          <button type="submit">Mandami l'animazione</button>
+          <p class="esito" id="esito-prova" role="status" hidden></p>
+          <p class="nota">La uso solo per mandarti l'animazione e la guida. [Informativa privacy da collegare]</p>
+        </form>
+      </div>
+      <div class="tel"><video muted playsinline loop preload="none" poster="archivio/sciatica.jpg" width="720" height="640" aria-label="Un'animazione 3D del nervo sciatico" data-src="archivio/sciatica.mp4"></video></div>
+    </div>
+  </div>
+</section>
+
 <!-- 7 · COME LAVORIAMO -->
 <section class="sez come">
   <div class="dentro due-col" style="align-items:start">
@@ -384,22 +430,15 @@ a.pc:hover{transform:translateY(-3px);border-color:rgba(245,196,81,.6)}
   </div>
 </section>
 
-<!-- 8 · STUDIO 3D -->
-<section class="sez buia" id="studio">
-  <div class="dentro due-col">
-    <div>
-      <span class="occ entra">Il tuo studio in 3D</span>
-      <h2 class="entra">Il paziente riconosce il posto prima ancora di <em class="az">entrarci.</em></h2>
-      <p class="t entra">Mi mandi almeno 7 foto dello studio, da angoli diversi, e un video di 15 secondi in cui giri la stanza col telefono. Lo ricostruisco in 3D e lo usiamo nei tuoi video.</p>
-      <p class="prezzo entra">Incluso nel Pack Senza Pensieri.</p>
-    </div>
-    <figure class="dcs entra" data-base="3d-studio/">
-      <div class="dcs-quadro">
-        <img src="3d-studio/studio-fermo.jpg" width="900" height="1125" loading="lazy" decoding="async" alt="Uno studio di fisioterapia rifatto in 3D: lettino, spalliera, specchio e zona esercizi">
-        <button type="button" class="dcs-tocca" aria-label="Tocca e gira lo studio in 3D"><span>Tocca e giralo</span></button>
-      </div>
-      <figcaption>Esempio: uno studio di fisioterapia rifatto in 3D</figcaption>
-    </figure>
+<!-- 8 · ARCHIVIO -->
+<section class="sez buia" id="archivio">
+  <div class="dentro">
+    <span class="occ entra">L'archivio</span>
+    <h2 class="entra">Più di 80 animazioni già <em class="az">pronte.</em></h2>
+    <p class="t entra">Se l'argomento del tuo video è in archivio, l'animazione c'è già e il video esce prima. Se manca, la costruisco.</p>
+    <ul class="zone entra" style="margin-top:30px"><li>Fisioterapia e osteopatia</li><li>Odontoiatria</li><li>Dermatologia</li><li>Oculistica</li><li>Ortopedia</li><li>Altre specialità</li></ul>
+    <div class="archivio entra"><figure><img src="archivio/fisp-cuffia-spalla.jpg" width="540" height="480" loading="lazy" decoding="async" alt="Animazione 3D: Cuffia dei rotatori"><figcaption><b>Cuffia dei rotatori</b><span>Fisioterapia</span></figcaption></figure><figure><img src="archivio/fisp-cervicalgia.jpg" width="540" height="480" loading="lazy" decoding="async" alt="Animazione 3D: Cervicale"><figcaption><b>Cervicale</b><span>Fisioterapia</span></figcaption></figure><figure><img src="archivio/fise-bird-dog.jpg" width="540" height="480" loading="lazy" decoding="async" alt="Animazione 3D: Bird dog"><figcaption><b>Bird dog</b><span>Esercizi</span></figcaption></figure><figure><img src="archivio/dent-carie.jpg" width="540" height="480" loading="lazy" decoding="async" alt="Animazione 3D: Carie"><figcaption><b>Carie</b><span>Dentisti</span></figcaption></figure><figure><img src="archivio/dent-faccette.jpg" width="540" height="480" loading="lazy" decoding="async" alt="Animazione 3D: Faccette"><figcaption><b>Faccette</b><span>Dentisti</span></figcaption></figure><figure><img src="archivio/dent-bruxismo.jpg" width="540" height="480" loading="lazy" decoding="async" alt="Animazione 3D: Bruxismo"><figcaption><b>Bruxismo</b><span>Dentisti</span></figcaption></figure><figure><img src="archivio/derm-acne.jpg" width="540" height="480" loading="lazy" decoding="async" alt="Animazione 3D: Acne"><figcaption><b>Acne</b><span>Dermatologi</span></figcaption></figure><figure><img src="archivio/derm-filler.jpg" width="540" height="480" loading="lazy" decoding="async" alt="Animazione 3D: Filler"><figcaption><b>Filler</b><span>Medicina estetica</span></figcaption></figure><figure><img src="archivio/ocul-maculopatia.jpg" width="540" height="480" loading="lazy" decoding="async" alt="Animazione 3D: Maculopatia"><figcaption><b>Maculopatia</b><span>Oculisti</span></figcaption></figure><figure><img src="archivio/ocul-presbiopia.jpg" width="540" height="480" loading="lazy" decoding="async" alt="Animazione 3D: Presbiopia"><figcaption><b>Presbiopia</b><span>Oculisti</span></figcaption></figure><figure><img src="archivio/orto-menisco.jpg" width="540" height="480" loading="lazy" decoding="async" alt="Animazione 3D: Menisco"><figcaption><b>Menisco</b><span>Ortopedici</span></figcaption></figure><figure><img src="archivio/altr-russamento.jpg" width="540" height="480" loading="lazy" decoding="async" alt="Animazione 3D: Russamento"><figcaption><b>Russamento</b><span>Otorini</span></figcaption></figure></div>
+    <p class="altra entra">Sei fisioterapista o osteopata? <a href="../archivio-animazioni-3d/">Guarda tutte le animazioni per la tua specialità.</a></p>
   </div>
 </section>
 
@@ -470,6 +509,16 @@ a.pc:hover{transform:translateY(-3px);border-color:rgba(245,196,81,.6)}
     if (auto) new IntersectionObserver(function(x){ if (x[0].isIntersecting) { carica(); var p = v.play(); if (p && p.catch) p.catch(function(){}); } else v.pause(); }, {threshold:.35}).observe(v);
   });
 
+  /* modulo animazione di prova: in bozza non spedisce niente, va collegato al modulo vero */
+  var mp = document.getElementById("modulo-prova");
+  if (mp) mp.addEventListener("submit", function(e){
+    e.preventDefault();
+    var c = document.getElementById("mail-prova"), es = document.getElementById("esito-prova");
+    es.hidden = false;
+    if (!c.checkValidity()) { es.textContent = "Controlla la mail: manca qualcosa."; c.focus(); return; }
+    es.textContent = "Bozza: il modulo non è ancora collegato, la mail non è stata salvata.";
+  });
+
   /* barra fissa su telefono: compare dopo la prima schermata e resta */
   var barra = document.querySelector(".barra");
   if (barra) {
@@ -477,34 +526,6 @@ a.pc:hover{transform:translateY(-3px);border-color:rgba(245,196,81,.6)}
     addEventListener("scroll", aggiorna, {passive:true}); aggiorna();
   }
 
-  /* 7 · studio 3D: precaricato quando ti avvicini, parte al primo tocco */
-  var fig = document.querySelector(".dcs");
-  if (fig) {
-    var quadro = fig.querySelector(".dcs-quadro"), btn = fig.querySelector(".dcs-tocca"), scritta = btn.querySelector("span");
-    var base = new URL(fig.getAttribute("data-base") || "", location.href), modulo = null, partito = false;
-    function webgl(){ try{ var c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); }catch(e){ return false; } }
-    function resta(){ fig.classList.remove("carica"); fig.classList.add("fermo"); }
-    function precarica(){
-      if (modulo) return modulo;
-      ["tex/parquet.jpg", "tex/poster.jpg"].forEach(function(f){ var i = new Image(); i.src = new URL(f, base).href; });
-      modulo = import(new URL("studio.js", base).href);
-      modulo.catch(function(){ modulo = null; });
-      return modulo;
-    }
-    if (!webgl()) resta();
-    else {
-      if ("IntersectionObserver" in window) new IntersectionObserver(function(v, o){ if (v[0].isIntersecting) { precarica(); o.disconnect(); } }, {rootMargin:"150% 0px"}).observe(fig);
-      btn.addEventListener("pointerdown", precarica, {passive:true});
-      btn.addEventListener("click", function(){
-        if (partito) return; partito = true;
-        fig.classList.add("carica"); scritta.textContent = "Un attimo…";
-        precarica().then(function(m){ return m.avvia(quadro, {}); }).then(function(r){
-          if (r.stato === "lento") { resta(); return; }
-          fig.classList.remove("carica"); fig.classList.add("vivo");
-        }).catch(resta);
-      });
-    }
-  }
 })();
 </script>
 </body>
