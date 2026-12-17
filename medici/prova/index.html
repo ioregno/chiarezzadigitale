@@ -34,45 +34,81 @@ h2{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;margi
 .come p{margin:0 0 10px}
 .fine{margin-top:36px}
 .fine a{display:inline-flex;align-items:center;min-height:56px;padding:0 26px;border-radius:999px;background:var(--ambra);color:var(--notte);font-weight:600;text-decoration:none}
+.scheda.mia{border-color:var(--azzurro);background:rgba(141,184,255,.08)}
+.scheda .foto{position:relative;width:120px}
+.scheda.chiusa img{filter:blur(5px) brightness(.55)}
+.scheda.chiusa h2{color:var(--velo)}
+.lucchetto{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:var(--crema)}
+.lucchetto svg{width:30px;height:30px}
+.scheda.chiusa .lucchetto{display:flex}
+.scheda.chiusa .b{display:none}
+.blocco{display:none;font-size:14px;color:var(--velo);margin:0}
+.scheda.chiusa .blocco{display:block}
+.altre{margin:44px 0 0;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--velo)}
+.altre+.griglia{margin-top:16px}
+.archivio{margin-top:24px}
+.archivio a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--crema);color:var(--crema);font-weight:600;font-size:15px;text-decoration:none}
 </style>
 </head>
 <body>
 <main>
   <a class="logo" href="../">DOTTOR CUT</a>
   <h1>Ecco la tua <em>animazione.</em></h1>
-  <p class="t">Scarica quella della tua professione. È tua: puoi metterla nel tuo prossimo reel.</p>
+  <p class="t" id="intro">È tua: puoi metterla nel tuo prossimo reel.</p>
 
-  <div class="griglia">
-    <div class="scheda">
-      <img src="sciatica.jpg" alt="Animazione 3D della sciatica" width="540" height="480">
+  <div class="griglia" id="mia"></div>
+  <p class="altre" id="tit-altre" hidden>Altre animazioni dell'archivio</p>
+  <div class="griglia" id="tutte">
+    <div data-a="sciatica" class="scheda">
+      <div class="foto"><img src="sciatica.jpg" alt="Animazione 3D della sciatica" width="540" height="480"><span class="lucchetto" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></div>
       <div><span class="chi">Fisioterapista · Osteopata</span><h2>Sciatica</h2>
-        <div class="b"><a href="sciatica-meta-schermo.mp4" download>Metà schermo</a><a href="sciatica-schermo-intero.mp4" download>Schermo intero</a></div></div>
+        <div class="b"><a href="sciatica-meta-schermo.mp4" download>Metà schermo</a><a href="sciatica-schermo-intero.mp4" download>Schermo intero</a></div><p class="blocco">Nell'archivio completo.</p></div>
     </div>
-    <div class="scheda alta">
-      <img src="carie.jpg" alt="Animazione 3D della carie" width="540" height="960">
+    <div data-a="carie" class="scheda">
+      <div class="foto"><img src="carie.jpg" alt="Animazione 3D della carie" width="540" height="960"><span class="lucchetto" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></div>
       <div><span class="chi">Dentista</span><h2>Carie</h2>
-        <div class="b"><a href="carie-schermo-intero.mp4" download>Schermo intero</a></div></div>
+        <div class="b"><a href="carie-schermo-intero.mp4" download>Schermo intero</a></div><p class="blocco">Nell'archivio completo.</p></div>
     </div>
-    <div class="scheda">
-      <img src="acne.jpg" alt="Animazione 3D dell'acne" width="540" height="480">
+    <div data-a="acne" class="scheda">
+      <div class="foto"><img src="acne.jpg" alt="Animazione 3D dell'acne" width="540" height="480"><span class="lucchetto" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></div>
       <div><span class="chi">Dermatologo</span><h2>Acne</h2>
-        <div class="b"><a href="acne-meta-schermo.mp4" download>Metà schermo</a></div></div>
+        <div class="b"><a href="acne-meta-schermo.mp4" download>Metà schermo</a></div><p class="blocco">Nell'archivio completo.</p></div>
     </div>
-    <div class="scheda">
-      <img src="presbiopia.jpg" alt="Animazione 3D della presbiopia" width="540" height="480">
+    <div data-a="presbiopia" class="scheda">
+      <div class="foto"><img src="presbiopia.jpg" alt="Animazione 3D della presbiopia" width="540" height="480"><span class="lucchetto" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></div>
       <div><span class="chi">Oculista</span><h2>Presbiopia</h2>
-        <div class="b"><a href="presbiopia-meta-schermo.mp4" download>Metà schermo</a><a href="presbiopia-schermo-intero.mp4" download>Schermo intero</a></div></div>
+        <div class="b"><a href="presbiopia-meta-schermo.mp4" download>Metà schermo</a><a href="presbiopia-schermo-intero.mp4" download>Schermo intero</a></div><p class="blocco">Nell'archivio completo.</p></div>
     </div>
   </div>
+
+  <p class="archivio" id="arch" hidden><a href="../#archivio">Guarda l'archivio completo</a></p>
 
   <div class="come">
     <h3>Come usarla</h3>
     <p><strong>Metà schermo:</strong> l'animazione sta sopra e il tuo video sotto.</p>
     <p><strong>Schermo intero:</strong> l'animazione riempie lo schermo e tu parli sopra.</p>
     <p>Mettila nei primi secondi del reel, mentre dici il problema del paziente.</p>
-    <p>Fai un altro lavoro? Scrivimi su Instagram e ti preparo quella adatta a te.</p>
+    <p>Te ne serve un'altra? Scrivimi su Instagram.</p>
   </div>
   <p class="fine"><a href="https://ig.me/m/dottorcut">Scrivimi su Instagram</a></p>
 </main>
+<script>
+(function(){
+  var mappa={fisioterapista:"sciatica",osteopata:"sciatica",dentista:"carie",dermatologo:"acne",oculista:"presbiopia"};
+  var s=(new URLSearchParams(location.search).get("s")||"").trim().toLowerCase();
+  var a=mappa[s], schede=document.querySelectorAll(".scheda"), intro=document.getElementById("intro");
+  var h1=document.querySelector("h1");
+  schede.forEach(function(el){
+    if(el.dataset.a===a){ el.classList.add("mia"); document.getElementById("mia").appendChild(el); }
+    else el.classList.add("chiusa");
+  });
+  document.getElementById("tit-altre").hidden=false; document.getElementById("arch").hidden=false;
+  if(!a){
+    h1.innerHTML="La tua animazione la preparo <em>io.</em>";
+    intro.innerHTML='Per il tuo lavoro te la mando a mano: <a href="https://ig.me/m/dottorcut">scrivimi su Instagram</a> e dimmi di cosa ti occupi.';
+    document.getElementById("mia").remove();
+  }
+})();
+</script>
 </body>
 </html>
