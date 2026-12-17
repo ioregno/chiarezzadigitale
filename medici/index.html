@@ -2,7 +2,8 @@
 <html lang="it">
 <head>
 <!--
-  DOTTOR CUT · v9 (3 dic): foto Per chi sistemata, video veri nella sezione 02, prezzi in colonna da telefono, numero WhatsApp.
+  DOTTOR CUT · v10 METODO CUT (17 dic 2026): apertura, chi sono, problema, social, due ganci, casi studio, contatto su Instagram.
+  v9 (3 dic): foto Per chi sistemata, video veri nella sezione 02, prezzi in colonna da telefono, numero WhatsApp.
   v8 · scelte di giulio del 25 nov:
   Apertura B · Problema E · Differenza B (video migliorato) · (Chi sono tolta il 25 nov)
   Per chi A · Come E · Studio A (3D precaricato) · Prezzi B · Domande A (piu' domande) · Chiusura E
@@ -10,16 +11,16 @@
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dottor Cut</title>
+<title>Dottor Cut · Il Metodo Cut</title>
 <meta name="theme-color" content="#14173D">
-<meta name="description" content="Video per medici con l'anatomia animata di quello che spieghi. Niente balletti, niente trend.">
+<meta name="description" content="Il Metodo Cut: il tuo video parte dal problema del paziente e un'animazione 3D mostra quello che stai spiegando.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="foto/problema-2a.webp">
+<link rel="preload" as="image" href="esempi/video/trotta-ciclo.jpg">
 <style>
 :root{
-  --notte:#14173D; --buio:#0C0E28; --crema:#F3EFE6; --velo:rgba(243,239,230,.68); --ambra:#F5C451; --azzurro:#8DB8FF; --linea:rgba(243,239,230,.15);
+  color-scheme:dark; --notte:#14173D; --buio:#0C0E28; --crema:#F3EFE6; --velo:rgba(243,239,230,.68); --ambra:#F5C451; --azzurro:#8DB8FF; --linea:rgba(243,239,230,.15);
   --serif:"Instrument Serif","Iowan Old Style","Palatino Linotype",Georgia,serif;
   --sans:"Hanken Grotesk","Helvetica Neue","Segoe UI",sans-serif;
   --gl:max(20px, env(safe-area-inset-left,0px)); --gr:max(20px, env(safe-area-inset-right,0px));
@@ -213,120 +214,184 @@ a.pc:hover{transform:translateY(-3px);border-color:rgba(245,196,81,.6)}
   *{transition:none!important;animation:none!important}
   .chi .maschera{display:none}
 }
+
+/* METODO CUT (17 dic): apertura con reel, chi sono, due ganci, casi */
+.eroe2{position:relative;padding:max(14px, env(safe-area-inset-top,0px)) var(--gr) clamp(70px, 10vw, 120px) var(--gl);background:radial-gradient(120% 70% at 80% 0, #232a70 0, var(--notte) 60%)}
+.eroe2 .cima{display:flex;justify-content:space-between;align-items:center;max-width:1160px;margin:0 auto}
+.eroe2 .logo,.eroe2 .su{position:static}
+.eroe2 .griglia{max-width:1160px;margin:clamp(40px, 8vw, 90px) auto 0;display:grid;gap:56px}
+.sopratitolo{margin:0 0 20px;font-size:13.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--azzurro)}
+.eroe2 h1{font-size:clamp(46px, 12vw, 92px);text-shadow:none}
+.eroe2 .riga{margin:28px 0 0;font-size:clamp(17.5px, 1.7vw, 20px);line-height:1.6;max-width:30em;color:rgba(243,239,230,.88);text-wrap:pretty}
+.eroe2 .chiama{margin-top:34px}
+.eroe2 .video{margin:0 auto}
+.numero{margin:0;font-size:15px;color:var(--velo)}
+.numero b{color:var(--crema);font-weight:600}
+.ganci{display:grid;gap:16px;margin-top:48px}
+.gancio{border:1px solid var(--linea);border-radius:22px;padding:26px 22px 28px;background:linear-gradient(160deg, rgba(243,239,230,.05), rgba(243,239,230,0) 60%)}
+.gancio h3{margin:0 0 12px;font-family:var(--serif);font-weight:400;font-size:clamp(28px, 7vw, 36px);line-height:1.05}
+.gancio p{margin:0;color:rgba(243,239,230,.84);text-wrap:pretty}
+.gancio q{quotes:"«" "»";color:var(--crema);font-style:italic}
+.pd{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:56px auto 0;max-width:560px}
+.pd figure{margin:0}
+.pd .tel{border-radius:22px;border-width:5px}
+.pd figcaption{margin-top:12px;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--velo)}
+.pd .dopo figcaption{color:var(--azzurro)}
+.casi{display:grid;gap:22px;margin-top:56px}
+.caso{border:1px solid var(--linea);border-radius:24px;padding:18px;display:grid;grid-template-columns:minmax(0,42%) 1fr;gap:18px;align-items:center;background:linear-gradient(160deg, #20286a, #151946)}
+.caso .tel{border-radius:18px;border-width:4px;box-shadow:0 0 0 1px rgba(243,239,230,.18)}
+.caso .tel video{object-fit:cover}
+.caso h3{margin:0 0 14px;font-family:var(--serif);font-weight:400;font-size:clamp(25px, 6.4vw, 32px);line-height:1.02;text-wrap:balance}
+.caso dl{margin:0;display:grid;gap:10px}
+.caso dt{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--velo)}
+.caso dd{margin:0;font-family:var(--serif);font-size:clamp(30px, 8vw, 40px);line-height:1;font-variant-numeric:tabular-nums}
+.caso dd.f{color:var(--azzurro)}
+.caso a{display:inline-block;margin-top:14px;font-size:14px;font-weight:600;color:var(--ambra)}
+.altri{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px;margin-top:22px}
+.altri figure{margin:0}
+.altri .tel{border-radius:18px;border-width:4px;box-shadow:0 0 0 1px rgba(243,239,230,.18)}
+.altri figcaption{margin-top:10px;font-size:14px;color:var(--velo);text-align:center;text-wrap:balance}
+.sotto{margin:64px 0 0;font-family:var(--serif);font-size:clamp(28px, 7vw, 40px);line-height:1.1}
+.chi2 h2{font-size:clamp(40px, 10vw, 76px)}
+.firma{margin:30px 0 0;font-size:18px;color:var(--crema)}
+.pc .vai svg{width:1.15em;height:1.15em}
+@media (min-width:900px){
+  .eroe2 .griglia{grid-template-columns:1.25fr .75fr;align-items:center;gap:80px}
+  .eroe2 .video{width:min(24vw, 330px)}
+  .ganci{grid-template-columns:1fr 1fr;gap:22px}
+  .pd{margin:0 auto}
+  .casi{grid-template-columns:repeat(3, 1fr)}
+  .caso{grid-template-columns:1fr;align-items:start}
+  .giro{grid-template-columns:repeat(4, minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></symbol></svg>
 <div class="grana" aria-hidden="true"></div>
 
-<!-- 1 · APERTURA (B) -->
-<header class="eroe" id="eroe">
-  <img src="foto/problema-2a.webp" width="860" height="1068" alt="Un medico in camice fa un balletto in sala d'attesa mentre una ragazza lo riprende" fetchpriority="high">
-  <p class="logo sale" style="--d:100" aria-label="Dottor Cut">DOTTOR CUT</p>
-  <a class="wa su sale" style="--d:150" href="https://wa.me/" target="_blank" rel="noopener"><svg class="wai"><use href="#wa"/></svg>Scrivimi</a>
-  <div class="sopra">
-    <span class="barrato sale" style="--d:250">Balletti · Trend · Scenette</span>
-    <h1 class="sale" style="--d:400">Basta video che ti mettono in <em class="az">imbarazzo.</em></h1>
-  </div>
-  <div class="giu">
-    <p class="riga sale" style="--d:650">Niente balletti, niente trend: tu che fai il medico, e l'anatomia animata che mostra quello che spieghi.</p>
-    <div class="chiama sale" style="--d:800">
-      <a class="wa btn" href="https://wa.me/" target="_blank" rel="noopener"><svg class="wai"><use href="#wa"/></svg>Scrivimi su WhatsApp</a>
-      <p class="nota">Ti risponde Giulio, di persona. · <a href="#prezzi">Vedi i prezzi</a></p>
+<!-- 1 · APERTURA -->
+<header class="eroe2" id="eroe">
+  <div class="cima"><p class="logo sale" style="--d:100" aria-label="Dottor Cut">DOTTOR CUT</p><a style="--d:150" class="ig su sale" href="https://ig.me/m/dottorcut" target="_blank" rel="noopener"><svg class="wai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>Scrivimi</a></div>
+  <div class="griglia">
+    <div>
+      <p class="sopratitolo sale" style="--d:200">Contenuti per medici</p>
+      <h1 class="sale" style="--d:350">I pazienti scorrono. Con il Metodo Cut si <em class="az">fermano.</em></h1>
+      <p class="riga sale" style="--d:550">Con il Metodo Cut il tuo video parte dal problema del paziente e, mentre parli, un'animazione 3D mostra quello che stai spiegando.</p>
+      <div class="chiama sale" style="--d:700">
+        <a class="btn" href="#casi">Guarda i casi studio</a>
+        <p class="numero"><b>944 nuovi follower</b> per uno studio di fisioterapia.</p>
+      </div>
     </div>
+    <div class="video sale" style="--d:500"><div class="tel"><video muted playsinline loop preload="none" poster="esempi/video/trotta-ciclo.jpg" width="540" height="960" aria-label="Un reel fatto con il Metodo Cut: sopra l'animazione 3D, sotto il fisioterapista che parla" data-src="esempi/video/trotta-ciclo.mp4"></video></div>
+      <p class="didascalia">Sopra l'animazione, sotto il medico che parla.</p></div>
   </div>
 </header>
 
-<!-- 2 · PROBLEMA (E) -->
+<!-- 2 · CHI SONO -->
+<section class="sez buia chi2">
+  <div class="dentro" style="max-width:900px">
+    <span class="occ entra">Chi sono</span>
+    <h2 class="entra">Sono figlio di un medico e di un <em class="az">ottico.</em></h2>
+    <p class="t entra">Sono cresciuto tra pazienti, referti e sale d'attesa. Ho visto da vicino professionisti molto preparati che, fuori dallo studio, non sapevano farsi scegliere.</p>
+    <p class="firma entra">Mi chiamo Giulio Giovannotti e faccio contenuti solo per medici.</p>
+  </div>
+</section>
+
+<!-- 3 · IL PROBLEMA -->
 <section class="sez problema">
   <div class="dentro due-col">
     <div>
       <span class="occ entra">Il problema</span>
-      <h2 class="entra">I video li fai già. Ma&nbsp;spesso:</h2>
-      <ul class="croci entra">
-        <li>Ti chiedono di fare il trend del momento, e ti senti fuori posto.</li>
-        <li>Guardi i video dei colleghi e sono tutti uguali.</li>
-        <li>Vorresti pubblicare, ma le idee finiscono e il tempo non c'è.</li>
-      </ul>
-      <p class="forte entra">Il problema non sei tu: sono i video che ti hanno <em class="az">proposto.</em></p>
-      <p class="t entra">Il balletto fa sorridere chi scorre. Il paziente con la sciatica però non capisce niente del suo dolore, e nemmeno perché dovrebbe venire da te.</p>
+      <h2 class="entra">Online provi a mostrare quanto sei competente. E parli come a un <em class="az">congresso.</em></h2>
+      <p class="t entra">È normale: la competenza l'hai costruita con quelle parole. In studio funziona, perché il paziente è seduto davanti a te e ha dieci minuti.</p>
+      <p class="t entra">Sui social quel paziente non c'è. C'è una persona sul divano che sta scorrendo.</p>
+      <p class="forte entra">Non è colpa tua, e non dipende da quanto sei bravo. Dipende da <em class="az">dove</em> stai parlando.</p>
     </div>
-    <div class="foto grande entra"><img src="foto/problema-2c.webp" width="860" height="1068" loading="lazy" decoding="async" alt="Un medico la sera sul divano guarda il telefono, stanco"></div>
+    <div class="foto grande entra"><img src="foto/problema-2c.webp" width="860" height="1068" loading="lazy" decoding="async" alt="Una persona la sera sul divano scorre il telefono"></div>
   </div>
 </section>
 
-<!-- 3 · DIFFERENZA (B) -->
-<section class="sez buia diff">
-  <div class="dentro due-col">
-    <div>
-      <span class="occ entra">La differenza</span>
-      <h2 class="entra">Tu resti al centro. L'anatomia arriva quando <em class="az">serve.</em></h2>
-      <p class="t entra">Tu ci sei ancora, con la tua faccia e la tua voce. Nei punti giusti compare l'anatomia animata di quello che stai dicendo: il nervo, il dente, il naso. Poi si torna su di te.</p>
-      <p class="t entra">Il paziente non sa dov'è il nervo sciatico. Glielo puoi spiegare a parole, ma con l'anatomia animata lo vede. E quello che vede se lo ricorda.</p>
-    </div>
-    <div class="video entra">
-      <div class="tel" id="tel">
-        <img src="video/sciatica.webp" width="540" height="960" alt="" loading="lazy" decoding="async">
-        <video id="vid" muted playsinline loop preload="none" width="540" height="960" aria-label="Esempio di video: il fisioterapista parla, poi si vede il nervo sciatico animato"></video>
-      </div>
-      <div class="schede" role="tablist" aria-label="Scegli un esempio">
-        <button type="button" role="tab" aria-selected="true" data-v="sciatica" data-a="Esempio di video: il fisioterapista parla, poi si vede il nervo sciatico animato" data-d="Fisioterapista: parla lui, poi si vede il nervo.">Sciatica</button>
-        <button type="button" role="tab" aria-selected="false" data-v="impianto" data-a="Animazione di un impianto dentale, passo per passo" data-d="Dentista: l'impianto, passo per passo.">Impianto</button>
-        <button type="button" role="tab" aria-selected="false" data-v="naso" data-a="Animazione di una rinoplastica" data-d="Chirurgo: la rinoplastica, senza foto che spaventano.">Naso</button>
-      </div>
-      <p class="didascalia" id="did">Fisioterapista: parla lui, poi si vede il nervo.</p>
-    </div>
+<!-- 4 · COME FUNZIONANO I SOCIAL -->
+<section class="sez buia">
+  <div class="dentro" style="max-width:900px">
+    <span class="occ entra">I social</span>
+    <h2 class="entra">Chi scorre ti dà due secondi, non dieci minuti come in <em class="az">studio.</em></h2>
+    <p class="t entra">Su Instagram le persone non stanno cercando un medico. Sono lì per staccare la testa.</p>
+    <p class="t entra">Se nei primi secondi non vedono qualcosa che le riguarda, passano al video dopo. Non conta quanto è giusta la spiegazione che arriva al secondo venti, perché a quel punto non ci sono più.</p>
+    <p class="forte entra">Per questo «Buongiorno, oggi parliamo di...» perde quasi tutti prima di cominciare.</p>
   </div>
-  <div class="dentro"><p class="forte entra">Se il paziente capisce, si fida. E torna da te, non da un collega.</p>
-    <p class="va-prezzi entra"><a class="btn2" href="#prezzi">Vedi i prezzi</a></p></div>
 </section>
 
-<!-- 4 · CHI SONO: tolta il 25 nov, si rimette dopo (copia in index-prima-25nov.html) -->
-
-<!-- 5 · PER CHI (A) -->
-<section class="sez buia" id="perchi">
+<!-- 5 · IL METODO CUT -->
+<section class="sez" id="metodo">
   <div class="dentro">
-    <span class="occ entra">Per chi è</span>
-    <h2 class="entra">Se quello che spieghi si capisce meglio vedendolo, fa per&nbsp;te.</h2>
-    <div class="carte">
-      <figure class="carta entra"><div class="foto"><img src="foto/perchi-5a.webp" width="860" height="1068" loading="lazy" decoding="async" alt="Un fisioterapista segue un paziente che fa uno squat verso la sedia"></div><div><h3>Fisioterapista / Osteopata</h3><ul class="zone"><li>Muscoli</li><li>Legamenti</li><li>Tendini</li><li>Articolazioni</li><li>Colonna</li><li>Postura</li></ul><p>L'esercizio, e quello che succede dentro mentre il paziente lo fa.</p></div></figure>
-      <figure class="carta entra"><div class="foto"><img src="foto/perchi-5b.webp" width="860" height="1068" loading="lazy" decoding="async" alt="Un dentista mostra a una paziente il modello di un dente"></div><div><h3>Dentista / Chirurgo&nbsp;orale</h3><ul class="zone"><li>Denti</li><li>Gengive</li><li>Radici</li><li>Mascella</li><li>Mandibola</li><li>Impianti</li></ul><p>Estrazioni, impianti e interventi, animati invece che con foto che spaventano.</p></div></figure>
-      <figure class="carta entra"><div class="foto"><img src="foto/apertura-1b.webp" width="1100" height="1365" loading="lazy" decoding="async" alt="Una dottoressa spiega davanti al telefono"></div><div><h3>Altri studi medici</h3><ul class="zone"><li>Ossa</li><li>Pelle</li><li>Organi</li><li>Piede</li></ul><p>Ortopedici, dermatologi, nutrizionisti, podologi. Dimmi la zona che spieghi e ti dico se l'anatomia c'è.</p></div></figure>
+    <span class="occ entra">Il Metodo Cut</span>
+    <h2 class="entra">Due ganci nei primi secondi: uno si sente, uno si <em class="az">vede.</em></h2>
+    <div class="ganci">
+      <div class="gancio entra"><h3>Il gancio che si sente.</h3><p>La prima frase è il problema del paziente, detto come lo direbbe lui: <q>Ti fa male dal gluteo fino al polpaccio, e peggiora quando stai seduto?</q> Chi ce l'ha si ferma, perché stai parlando di lui.</p></div>
+      <div class="gancio entra"><h3>Il gancio che si vede.</h3><p>Insieme alla frase compare un'animazione 3D dell'anatomia: il nervo, il disco, il tendine. Mostra quello che stai dicendo, così chi guarda capisce senza fare fatica.</p></div>
+    </div>
+    <div class="due-col" style="margin-top:56px">
+      <div>
+        <p class="t entra" style="margin-top:0">Poi il video continua con te: perché succede, cosa fare, e una sola richiesta alla fine.</p>
+        <p class="forte entra">Tu resti il medico. Niente balletti e niente trend.</p>
+      </div>
+      <div class="pd entra">
+        <figure><div class="tel"><video  muted playsinline loop preload="none" poster="esempi/video/frison-prima.jpg" width="540" height="960" aria-label="Prima: il fisioterapista parla e basta" data-src="esempi/video/frison-prima.mp4"></video></div><figcaption>Prima</figcaption></figure>
+        <figure class="dopo"><div class="tel"><video  muted playsinline loop preload="none" poster="esempi/video/frison-dopo.jpg" width="540" height="960" aria-label="Dopo: lo stesso video con l'animazione 3D nella metà alta" data-src="esempi/video/frison-dopo.mp4"></video></div><figcaption>Con il Metodo Cut</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · CASI STUDIO -->
+<section class="sez buia" id="casi">
+  <div class="dentro">
+    <span class="occ entra">Casi studio</span>
+    <h2 class="entra">Reel fatti così per uno studio di <em class="az">fisioterapia.</em></h2>
+    <div class="casi">
+      <article class="caso entra"><div class="tel"><video controls muted playsinline loop preload="none" poster="esempi/video/trotta-spalla.jpg" width="540" height="960" aria-label="Reel: Cuffia dei rotatori" data-src="esempi/video/trotta-spalla.mp4"></video></div><div><h3>Cuffia dei rotatori</h3><dl><div><dt>Visualizzazioni</dt><dd class="">79.129</dd></div><div><dt>Nuovi follower</dt><dd class="f">644</dd></div><div><dt>Salvataggi</dt><dd class="">1.100</dd></div></dl><a href="https://www.instagram.com/studiofisioterapico_trotta/reel/DgnNfOxgPYy/" target="_blank" rel="noopener">Guardalo su Instagram</a></div></article>
+      <article class="caso entra"><div class="tel"><video controls muted playsinline loop preload="none" poster="esempi/video/trotta-ciclo.jpg" width="540" height="960" aria-label="Reel: Mal di schiena durante il ciclo" data-src="esempi/video/trotta-ciclo.mp4"></video></div><div><h3>Mal di schiena durante il ciclo</h3><dl><div><dt>Visualizzazioni</dt><dd class="">100.700</dd></div><div><dt>Nuovi follower</dt><dd class="f">166</dd></div><div><dt>Invii</dt><dd class="">700</dd></div></dl><a href="https://www.instagram.com/studiofisioterapico_trotta/reels/" target="_blank" rel="noopener">Guardalo su Instagram</a></div></article>
+      <article class="caso entra"><div class="tel"><video controls muted playsinline loop preload="none" poster="esempi/video/trotta-fascite.jpg" width="540" height="960" aria-label="Reel: Fascite plantare" data-src="esempi/video/trotta-fascite.mp4"></video></div><div><h3>Fascite plantare</h3><dl><div><dt>Visualizzazioni</dt><dd class="">14.100</dd></div><div><dt>Nuovi follower</dt><dd class="f">134</dd></div></dl><a href="https://www.instagram.com/studiofisioterapico_trotta/reel/DgX1SNRgSyN/" target="_blank" rel="noopener">Guardalo su Instagram</a></div></article>
+    </div>
+    <p class="forte entra">In totale 944 nuovi follower e 193.929 visualizzazioni.</p>
+    <p class="nota entra" style="margin-top:14px">Numeri di Instagram al 16 dicembre 2026.</p>
+    <p class="sotto entra">Altri lavori.</p>
+    <div class="altri entra">
+      <figure><div class="tel"><video controls muted playsinline loop preload="none" poster="esempi/video/serrao-dopo.jpg" width="540" height="960" aria-label="Reel di un ortopedico sulla protesi d'anca" data-src="esempi/video/serrao-dopo.mp4"></video></div><figcaption>Protesi d'anca, per un ortopedico.</figcaption></figure>
+      <figure><div class="tel"><video controls muted playsinline loop preload="none" poster="esempi/video/frison-dopo.jpg" width="540" height="960" aria-label="Reel di un fisioterapista sul dolore al ginocchio" data-src="esempi/video/frison-dopo.mp4"></video></div><figcaption>Dolore al ginocchio, per un fisioterapista.</figcaption></figure>
     </div>
     <p class="va-prezzi entra"><a class="btn2" href="#prezzi">Vedi i prezzi</a></p>
   </div>
 </section>
 
-<!-- 6 · COME LAVORO (E) -->
+<!-- 7 · COME LAVORIAMO -->
 <section class="sez come">
   <div class="dentro due-col" style="align-items:start">
     <div>
-      <span class="occ entra">Il metodo</span>
-      <h2 class="entra">Come lavoro, in 5&nbsp;passi.</h2>
+      <span class="occ entra">Come lavoriamo</span>
+      <h2 class="entra">Tu parli come a un paziente. Al resto penso <em class="az">io.</em></h2>
       <ol class="lista entra">
-        <li><div>Scegliamo insieme l'argomento.<small>Niente più "oggi cosa pubblico?".</small></div></li>
-        <li><div>Mi dici cosa vuoi far vedere al paziente.</div></li>
-        <li><div>Scrivo lo script, tu lo approvi.</div></li>
-        <li><div>Riprendi col telefono leggendo il testo.<small>Il gobbo te lo do io: un'app che lo fa scorrere sullo schermo. Oppure vengo io in studio (Umbria, Roma, Milano, da 100&nbsp;€ a giornata).</small></div></li>
-        <li><div>Monto, aggiungo l'anatomia animata e ti consegno il video.<small>Modifiche illimitate al montaggio, finché il video è come lo vuoi.</small></div></li>
+        <li><div>Scegliamo l'argomento, partendo dalle domande che ti fanno i pazienti.</div></li>
+        <li><div>Ti mando tre domande.<small>Mi rispondi con un audio, come parleresti a un paziente.</small></div></li>
+        <li><div>Dal tuo audio scrivo il testo e te lo mando da approvare.</div></li>
+        <li><div>Lo registri col telefono, come fai già.</div></li>
+        <li><div>Monto il video con l'animazione e i sottotitoli.<small>Le modifiche al montaggio sono illimitate.</small></div></li>
       </ol>
-      <p class="enorme entra"><span>Quanto ti costa in tempo</span>Il tempo di <em class="az">girare.</em></p>
-      <p class="t entra">Tu giri, al resto penso io. Se non vuoi riprenderti da solo, vengo io in studio e giriamo i video del mese in una mattina.</p>
-      <p class="va-prezzi entra"><a class="btn2" href="#prezzi">Vedi i prezzi</a></p>
     </div>
     <div class="foto grande entra"><img src="foto/come-6b.webp" width="860" height="1068" loading="lazy" decoding="async" alt="Una postazione di montaggio: sul monitor il video del medico e il ginocchio animato"></div>
   </div>
 </section>
 
-<!-- 7 · STUDIO 3D (A) -->
+<!-- 8 · STUDIO 3D -->
 <section class="sez buia" id="studio">
   <div class="dentro due-col">
     <div>
       <span class="occ entra">Il tuo studio in 3D</span>
       <h2 class="entra">Il paziente riconosce il posto prima ancora di <em class="az">entrarci.</em></h2>
       <p class="t entra">Mi mandi almeno 7 foto dello studio, da angoli diversi, e un video di 15 secondi in cui giri la stanza col telefono. Lo ricostruisco in 3D e lo usiamo nei tuoi video.</p>
-      <p class="prezzo entra">249&nbsp;€, oppure incluso nel pack 3 mesi.</p>
-      <p class="va-prezzi entra"><a class="btn2" href="#prezzi">Vedi i prezzi</a></p>
+      <p class="prezzo entra">Incluso nel Pack Senza Pensieri.</p>
     </div>
     <figure class="dcs entra" data-base="3d-studio/">
       <div class="dcs-quadro">
@@ -338,69 +403,53 @@ a.pc:hover{transform:translateY(-3px);border-color:rgba(245,196,81,.6)}
   </div>
 </section>
 
-<!-- 8 · PREZZI (B) -->
+<!-- 9 · PREZZI -->
 <section class="sez" id="prezzi">
   <div class="dentro">
     <span class="occ entra">I prezzi</span>
-    <h2 class="entra">Prezzi di lancio, fino al 31&nbsp;dicembre.</h2>
+    <h2 class="entra">Quanto costa.</h2>
     <div class="giro entra">
-      <a class="pc wa" href="https://wa.me/" target="_blank" rel="noopener" data-msg="Ciao Giulio, vorrei provare un video da 45 €."><h3>1 video</h3><b>45 €</b><p>Per provare senza impegno.</p><span class="vai"><svg class="wai"><use href="#wa"/></svg>Scrivimi su WhatsApp</span></a>
-      <a class="pc wa" href="https://wa.me/" target="_blank" rel="noopener" data-msg="Ciao Giulio, mi interessa il pack mensile da 149 €."><h3>Pack mensile</h3><b>149 €</b><p>4 video con l'anatomia animata.</p><span class="vai"><svg class="wai"><use href="#wa"/></svg>Scrivimi su WhatsApp</span></a>
-      <a class="pc si wa" href="https://wa.me/" target="_blank" rel="noopener" data-msg="Ciao Giulio, mi interessa il pack 3 mesi da 449 €."><h3>Pack 3 mesi · quello che consiglio</h3><b>449 €</b><p>12 video + 3 in regalo, con l'anatomia animata, e il tuo studio ricostruito in 3D (da solo costa 249&nbsp;€).</p><span class="vai"><svg class="wai"><use href="#wa"/></svg>Scrivimi su WhatsApp</span></a>
-      <a class="pc wa" href="https://wa.me/" target="_blank" rel="noopener" data-msg="Ciao Giulio, mi interessa lo studio 3D da 249 €."><h3>Studio 3D da solo</h3><b>249 €</b><p>Il tuo studio ricostruito da 7 foto e un video di 15 secondi.</p><span class="vai"><svg class="wai"><use href="#wa"/></svg>Scrivimi su WhatsApp</span></a>
-      <a class="pc wa" href="https://wa.me/" target="_blank" rel="noopener" data-msg="Ciao Giulio, vorrei sapere di più sulla gestione mensile."><h3>Gestione mensile</h3><b><small>da </small>549 €</b><p>Al mese. 3 contenuti a settimana.</p><span class="vai"><svg class="wai"><use href="#wa"/></svg>Scrivimi su WhatsApp</span></a>
+      <a class="pc ig" href="https://ig.me/m/dottorcut" target="_blank" rel="noopener"><h3>1 video</h3><b>45 €</b><p>Fino a 90 secondi.</p><span class="vai"><svg class="wai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>Scrivimi su Instagram</span></a>
+      <a class="pc ig" href="https://ig.me/m/dottorcut" target="_blank" rel="noopener"><h3>Un video a settimana</h3><b>159 €</b><p>4 video in un mese, con l'anatomia animata.</p><span class="vai"><svg class="wai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>Scrivimi su Instagram</span></a>
+      <a class="pc si ig" href="https://ig.me/m/dottorcut" target="_blank" rel="noopener"><h3>Pack Senza Pensieri</h3><b>449 €</b><p>13 video in 2 mesi, con l'anatomia animata e il tuo studio ricostruito in 3D.</p><span class="vai"><svg class="wai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>Scrivimi su Instagram</span></a>
+      <a class="pc ig" href="https://ig.me/m/dottorcut" target="_blank" rel="noopener"><h3>Gestione mensile</h3><b><small>da </small>549 €</b><p>3 contenuti a settimana: 2 video e un post.</p><span class="vai"><svg class="wai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>Scrivimi su Instagram</span></a>
     </div>
-    <p class="garanzia entra">Modifiche illimitate al montaggio, finché il video è come lo vuoi.</p>
-    <div class="chiama entra"><a class="wa btn" href="https://wa.me/" target="_blank" rel="noopener"><svg class="wai"><use href="#wa"/></svg>Scrivimi su WhatsApp quale ti interessa</a></div>
+    <p class="garanzia entra">Prezzi finali, senza IVA da aggiungere.</p>
   </div>
 </section>
 
-<!-- 9 · DOMANDE (A, con piu' domande) -->
+<!-- 10 · DOMANDE -->
 <section class="sez buia" id="domande">
   <div class="dentro" style="max-width:840px">
     <span class="occ entra">Domande</span>
     <h2 class="entra">Le cose che mi chiedono di più.</h2>
     <div class="fis entra">
-      <details><summary>Ho già chi mi monta i video.</summary><p>Va bene. Di solito però nessuno ci mette l'anatomia animata di quello che spieghi. Prova con un video da 45&nbsp;€ e confronta.</p></details>
-      <details><summary>Quanto tempo mi prende?</summary><p>Il tempo di girare. L'argomento lo scegliamo insieme, lo script lo scrivo io.</p></details>
-      <details><summary>Mi serve un'attrezzatura?</summary><p>Basta il telefono: ti mando lo script, come inquadrarti e un'app gobbo che fa scorrere il testo sullo schermo mentre registri. Se non vuoi riprenderti da solo, vengo io in studio (Umbria, Roma, Milano, da 100&nbsp;€ a giornata).</p></details>
-      <details><summary>E se il video non mi piace?</summary><p>Modifiche illimitate al montaggio, finché è come lo vuoi. Un argomento nuovo, o una ripresa da rifare, è un video nuovo.</p></details>
-      <details><summary>L'anatomia è corretta?</summary><p>Parto da modelli di anatomia reale, e tu controlli ogni video prima che esca.</p></details>
-      <details><summary>È in regola con la pubblicità sanitaria?</summary><p>Scrivo i video per restare in regola: informano, non promettono risultati. L'ultima parola resta tua e del tuo Ordine.</p></details>
-      <details><summary>I video mi portano pazienti?</summary><p>Non posso prometterlo, e diffida di chi lo fa. Posso prometterti video che si capiscono e che ti somigliano. Chi ti vede spiegare bene arriva in studio sapendo già chi sei. Se vuoi un ritorno che si possa misurare, ai video vanno affiancate le ads, pensate per portarti nuovi potenziali pazienti.</p></details>
+      <details><summary>L'anatomia è corretta?</summary><p>Parto da modelli di anatomia reale e tu controlli ogni video prima che esca.</p></details>
+      <details><summary>È in regola con la pubblicità sanitaria?</summary><p>I video informano e non promettono risultati. L'ultima parola resta tua e del tuo Ordine.</p></details>
+      <details><summary>Faccio un'altra specialità, va bene lo stesso?</summary><p>Scrivimi quale: ti dico se l'animazione che ti serve c'è già o va fatta.</p></details>
     </div>
   </div>
 </section>
 
-<!-- 10 · CHIUSURA (E) -->
+<!-- 11 · CHIUSURA -->
 <section class="sez" id="fine">
   <div class="dentro">
-    <p class="grosso entra">Il prossimo video lo facciamo <em class="az">insieme?</em></p>
-    <div class="due entra">
-      <figure class="no"><img src="foto/problema-2a.webp" width="860" height="1068" loading="lazy" decoding="async" alt="Il medico che fa il balletto"><figcaption>Il trend</figcaption></figure>
-      <figure class="si"><img src="foto/apertura-1a.webp" width="1100" height="1366" loading="lazy" decoding="async" alt="Il medico che spiega davanti al telefono" style="object-position:38% 20%"><figcaption>Tu che spieghi</figcaption></figure>
-    </div>
-    <p class="t entra">Scrivimi l'argomento che vorresti spiegare. Ti dico come lo farei.</p>
-    <div class="chiama entra"><a class="wa btn" href="https://wa.me/" target="_blank" rel="noopener"><svg class="wai"><use href="#wa"/></svg>Scrivimi su WhatsApp</a></div>
-    <!-- Solo quando la guida esiste:
-    <p class="nota">Non sei ancora pronto? Scarica la guida gratuita.</p> -->
+    <p class="grosso entra">Di cosa parla il tuo prossimo <em class="az">video?</em></p>
+    <p class="t entra">Scrivimi l'argomento in DM su Instagram. Ti rispondo io e ti dico come lo farei.</p>
+    <div class="chiama entra"><a class="ig btn" href="https://ig.me/m/dottorcut" target="_blank" rel="noopener"><svg class="wai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>Scrivimi su Instagram · @dottorcut</a></div>
   </div>
 </section>
 
 <footer class="piede">
   <p>Dottor Cut · Giulio Giovannotti<!-- · P. IVA [da aggiungere] --></p>
-  <p>Le persone nelle foto e nei video di esempio sono illustrazioni, non clienti reali.</p>
+  <p>Le persone nelle foto sono illustrazioni. I reel dei casi studio sono video reali.</p>
   <p>Modelli 3D: Z-Anatomy (CC BY-SA 4.0), BodyParts3D © DBCLS.</p>
 </footer>
 
-<nav class="barra" aria-label="Contatti"><a class="servizi" href="#prezzi">Servizi</a><a class="wa" href="https://wa.me/" target="_blank" rel="noopener"><svg class="wai"><use href="#wa"/></svg>Scrivimi su WhatsApp</a></nav>
+<nav class="barra" aria-label="Contatti"><a class="servizi" href="#prezzi">Prezzi</a><a class="ig wa" href="https://ig.me/m/dottorcut" target="_blank" rel="noopener"><svg class="wai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>Scrivimi su Instagram</a></nav>
 
 <script>
 (function(){
-  var NUMERO = "393501903874"; /* numero WhatsApp di Giulio, senza + e senza spazi */
-  var TESTO = "Ciao Giulio, vorrei sapere di più sui video con l'anatomia animata.";
-  document.querySelectorAll("a.wa").forEach(function(a){ a.href = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(a.getAttribute("data-msg") || TESTO); });
-
   var H = document.documentElement, fermo = matchMedia("(prefers-reduced-motion: reduce)").matches;
   H.classList.add("js");
   requestAnimationFrame(function(){ requestAnimationFrame(function(){ H.classList.add("via"); }); });
@@ -412,28 +461,14 @@ a.pc:hover{transform:translateY(-3px);border-color:rgba(245,196,81,.6)}
     el.forEach(function(e){ oss.observe(e); });
   } else el.forEach(function(e){ e.classList.add("visto"); });
 
-  /* 2 · video veri: parte quando lo vedi, si ferma quando esci */
-  var tel = document.getElementById("tel"), vid = document.getElementById("vid");
-  if (tel && vid) {
-    var poster = tel.querySelector("img"), did = document.getElementById("did"), tabs = [].slice.call(document.querySelectorAll(".schede button")), visto = false, caricato = "";
-    function carica(nome){
-      if (caricato === nome) return; caricato = nome;
-      tel.classList.remove("gira"); poster.src = "video/" + nome + ".webp";
-      vid.src = "video/" + nome + ".mp4"; vid.load();
-    }
-    function prova(){ if (!fermo && visto) { var p = vid.play(); if (p && p.catch) p.catch(function(){}); } }
-    vid.addEventListener("playing", function(){ tel.classList.add("gira"); });
-    tabs.forEach(function(t){ t.addEventListener("click", function(){
-      tabs.forEach(function(x){ x.setAttribute("aria-selected", x === t ? "true" : "false"); });
-      did.textContent = t.getAttribute("data-d"); vid.setAttribute("aria-label", t.getAttribute("data-a"));
-      carica(t.getAttribute("data-v")); if (fermo) vid.controls = true; else { visto = true; prova(); }
-    }); });
-    if (fermo) { vid.controls = true; carica("sciatica"); }
-    else if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function(v){ if (v[0].isIntersecting) carica(caricato || "sciatica"); }, {rootMargin:"100% 0px"}).observe(tel);
-      new IntersectionObserver(function(v){ visto = v[0].isIntersecting; if (visto) prova(); else vid.pause(); }, {threshold:.35}).observe(tel);
-    } else { carica("sciatica"); visto = true; prova(); }
-  }
+  /* video: si caricano quando ti avvicini; quelli senza comandi partono quando li vedi e si fermano quando esci */
+  [].forEach.call(document.querySelectorAll("video[data-src]"), function(v){
+    var auto = !v.controls;
+    function carica(){ if (!v.src) { v.src = v.getAttribute("data-src"); } }
+    if (fermo || !("IntersectionObserver" in window)) { v.controls = true; v.preload = "none"; carica(); return; }
+    new IntersectionObserver(function(x, o){ if (x[0].isIntersecting) { carica(); o.disconnect(); } }, {rootMargin:"100% 0px"}).observe(v);
+    if (auto) new IntersectionObserver(function(x){ if (x[0].isIntersecting) { carica(); var p = v.play(); if (p && p.catch) p.catch(function(){}); } else v.pause(); }, {threshold:.35}).observe(v);
+  });
 
   /* barra fissa su telefono: compare dopo la prima schermata e resta */
   var barra = document.querySelector(".barra");
