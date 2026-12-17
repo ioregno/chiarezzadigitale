@@ -279,6 +279,10 @@ a.pc:hover{transform:translateY(-3px);border-color:rgba(245,196,81,.6)}
 .prova button{min-height:56px;border:0;border-radius:999px;background:var(--notte);color:var(--crema);font:600 17px/1 var(--sans);cursor:pointer}
 .altro-campo{display:grid;gap:10px;margin-top:8px}
 .altro-campo[hidden]{display:none}
+.prova .modulo-vero{margin-top:24px;border-radius:18px;overflow:hidden;background:#fff;border:1.5px solid rgba(20,23,61,.2)}
+.prova .modulo-vero iframe{display:block;width:100%;height:560px;border:0}
+.prova .nota{margin-top:12px}
+.prova .privacy{margin-top:8px;font-size:14px;color:rgba(20,23,61,.75);max-width:440px}.prova .privacy summary{cursor:pointer;text-decoration:underline;min-height:44px;display:flex;align-items:center}.prova .privacy p{margin:4px 0 0;line-height:1.5}
 .prova .nota{color:rgba(20,23,61,.65)}
 .prova .esito{margin:6px 0 0;font-size:15px;font-weight:600;color:#3a4aa8}
 .prova .tel{width:min(60vw, 250px);margin:0 auto;aspect-ratio:9/8;border-radius:22px;border-width:5px}
@@ -310,7 +314,7 @@ a.pc:hover{transform:translateY(-3px);border-color:rgba(245,196,81,.6)}
       <p class="riga sale" style="--d:550">Il video parte dal problema del paziente e, mentre parli, un'animazione 3D mostra quello che stai spiegando.</p>
       <div class="chiama sale" style="--d:700">
         <a class="btn" href="#casi">Guarda i casi studio</a>
-        <p class="numero"><b>944 nuovi follower</b> per uno studio di fisioterapia.</p>
+        <p class="numero"><b>944 nuovi follower</b> per uno studio di fisioterapia. · <a href="#prova">Prova un'animazione gratis</a></p>
       </div>
     </div>
     <div class="video sale" style="--d:500"><div class="tel"><video muted playsinline loop preload="none" poster="esempi/video/trotta-ciclo-apertura.jpg" width="540" height="960" aria-label="Un reel fatto con il Metodo Cut: sopra l'animazione 3D, sotto il fisioterapista che parla" data-src="esempi/video/trotta-ciclo-apertura.mp4"></video></div>
@@ -397,35 +401,20 @@ a.pc:hover{transform:translateY(-3px);border-color:rgba(245,196,81,.6)}
 </section>
 
 <!-- PROVA: lascia la mail, scarica un'animazione -->
-<section class="sez prova" id="prova" hidden><!-- nascosta finche' il modulo Jotform non e' collegato -->
+<section class="sez prova" id="prova">
   <div class="dentro">
     <div class="scatola entra">
       <div>
         <span class="occ" style="counter-increment:none">Provalo gratis</span>
         <h2>Scarica un'animazione 3D e montala su un tuo video.</h2>
         <p class="t">Lasciami la mail e dimmi che professione fai: ti mando un'animazione adatta a te e una guida breve per farci il tuo primo reel con il Metodo Cut.</p>
-        <form id="modulo-prova" novalidate>
-          <label for="mail-prova">La tua mail</label>
-          <input id="mail-prova" name="email" type="email" autocomplete="email" inputmode="email" placeholder="nome@studio.it" required>
-          <label for="prof-prova" style="margin-top:8px">La tua professione</label>
-          <select id="prof-prova" name="professione" required>
-            <option value="">Scegli</option>
-            <option>Fisioterapista</option>
-            <option>Osteopata</option>
-            <option>Dentista</option>
-            <option>Dermatologo</option>
-            <option>Oculista</option>
-            <option>Ortopedico</option>
-            <option value="altro">Altro</option>
-          </select>
-          <div id="altro-prova" class="altro-campo" hidden>
-            <label for="altro-testo">Scrivi la tua professione</label>
-            <input id="altro-testo" name="professione_altro" type="text" autocomplete="organization-title" placeholder="Per esempio: podologo">
-          </div>
-          <button type="submit" style="margin-top:8px">Mandami l'animazione</button>
-          <p class="esito" id="esito-prova" role="status" hidden></p>
-          <p class="nota">La uso solo per mandarti l'animazione e la guida. [Informativa privacy da collegare]</p>
-        </form>
+        <div class="modulo-vero">
+          <iframe src="https://form.jotform.com/263503296589065" title="Modulo: scarica l'animazione di prova" loading="lazy"></iframe>
+        </div>
+        <p class="nota">Uso la mail solo per mandarti l'animazione e la guida.</p>
+        <details class="privacy"><summary>Informativa privacy</summary>
+          <p>Titolare del trattamento è Giulio Giovannotti (P.IVA 01660090554). La mail e la professione che scrivi nel modulo servono solo a mandarti l'animazione di prova e la guida che hai chiesto. La base giuridica è la tua richiesta (art. 6.1.b GDPR). Non le cedo a terzi e non le uso per altre finalità. Le conservo per il tempo necessario a gestire la richiesta e comunque non oltre 12 mesi se non diventi cliente. Sono salvate su Jotform, che uso come fornitore tecnico. Puoi chiedere in ogni momento di vederle, correggerle o cancellarle rispondendo alla mail che ricevi o scrivendomi su Instagram (@dottorcut), e puoi presentare reclamo al Garante per la protezione dei dati personali.</p>
+        </details>
       </div>
       <div class="tel"><video muted playsinline loop preload="none" poster="archivio/sciatica.jpg" width="720" height="640" aria-label="Un'animazione 3D del nervo sciatico" data-src="archivio/sciatica.mp4"></video></div>
     </div>
@@ -500,7 +489,7 @@ a.pc:hover{transform:translateY(-3px);border-color:rgba(245,196,81,.6)}
 </section>
 
 <footer class="piede">
-  <p>Dottor Cut · Giulio Giovannotti<!-- · P. IVA [da aggiungere] --></p>
+  <p>Dottor Cut · Giulio Giovannotti · P.IVA 01660090554</p>
   <p>Le persone nelle foto sono illustrazioni. I reel dei casi studio sono video reali.</p>
   <p>Modelli 3D: Z-Anatomy (CC BY-SA 4.0), BodyParts3D © DBCLS.</p>
 </footer>
@@ -527,22 +516,6 @@ a.pc:hover{transform:translateY(-3px);border-color:rgba(245,196,81,.6)}
     if (fermo || !("IntersectionObserver" in window)) { v.controls = true; v.preload = "none"; carica(); return; }
     new IntersectionObserver(function(x, o){ if (x[0].isIntersecting) { carica(); o.disconnect(); } }, {rootMargin:"100% 0px"}).observe(v);
     if (auto) new IntersectionObserver(function(x){ if (x[0].isIntersecting) { carica(); var p = v.play(); if (p && p.catch) p.catch(function(){}); } else v.pause(); }, {threshold:.35}).observe(v);
-  });
-
-  /* modulo animazione di prova: in bozza non spedisce niente, va collegato al modulo vero */
-  var mp = document.getElementById("modulo-prova");
-  var selP = document.getElementById("prof-prova");
-  if (selP) selP.addEventListener("change", function(){ document.getElementById("altro-prova").hidden = selP.value !== "altro"; });
-  if (mp) mp.addEventListener("submit", function(e){
-    e.preventDefault();
-    var c = document.getElementById("mail-prova"), es = document.getElementById("esito-prova");
-    es.hidden = false;
-    if (!c.checkValidity()) { es.textContent = "Controlla la mail: manca qualcosa."; c.focus(); return; }
-    var pr = document.getElementById("prof-prova");
-    if (!pr.value) { es.textContent = "Scegli la tua professione, così ti mando l'animazione giusta."; pr.focus(); return; }
-    var al = document.getElementById("altro-testo");
-    if (pr.value === "altro" && !al.value.trim()) { es.textContent = "Scrivi la tua professione."; al.focus(); return; }
-    es.textContent = "Bozza: il modulo non è ancora collegato, la mail non è stata salvata.";
   });
 
   /* barra fissa su telefono: compare dopo la prima schermata e resta */
