@@ -5,7 +5,7 @@
   "use strict";
 
   var PIXEL_META = "2194997784723016";   // dataset "Dottor Cut" in Gestione eventi
-  var GOOGLE_ID = [];           // es. ["G-XXXXXXXXXX"] (Analytics) e/o ["AW-XXXXXXXXXX"] (Ads)
+  var GOOGLE_ID = ["G-0BPSBB0ZGZ"];   // es. ["G-XXXXXXXXXX"] (Analytics) e/o ["AW-XXXXXXXXXX"] (Ads)
   var MODULO_JOTFORM = "263503296589065";
 
   if (!PIXEL_META && !GOOGLE_ID.length) return;
@@ -40,7 +40,9 @@
       window.dataLayer = window.dataLayer || [];
       window.gtag = function () { window.dataLayer.push(arguments); };
       var no = { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied" };
-      var si = { ad_storage: "granted", ad_user_data: "granted", ad_personalization: "granted", analytics_storage: "granted" };
+      // i consensi pubblicitari di Google si accendono solo se c'è un ID Ads (AW-); allora va aggiornata anche /medici/cookie/
+      var ads = GOOGLE_ID.some(function (id) { return id.indexOf("AW-") === 0; }) ? "granted" : "denied";
+      var si = { ad_storage: ads, ad_user_data: ads, ad_personalization: ads, analytics_storage: "granted" };
       window.gtag("consent", "default", no);
       window.gtag("consent", "update", si);
       window.gtag("js", new Date());
