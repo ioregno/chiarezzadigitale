@@ -4,7 +4,7 @@
 (function () {
   "use strict";
 
-  var PIXEL_META = "";          // es. "123456789012345"
+  var PIXEL_META = "2194997784723016";   // dataset "Dottor Cut" in Gestione eventi
   var GOOGLE_ID = [];           // es. ["G-XXXXXXXXXX"] (Analytics) e/o ["AW-XXXXXXXXXX"] (Ads)
   var MODULO_JOTFORM = "263503296589065";
 
